@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente preparador de leads · Demo</title>
+<meta name="description" content="Demo con datos ficticios de un agente en Gemini Enterprise: se le escribe un dominio y hace las seis revisiones antes de la validación humana.">
+<style>
+  :root{
+    --bg:#f8f7f3; --card:#ffffff; --ink:#1c2630; --ink-soft:#4a5a68; --ink-muted:#6b7884;
+    --line:#dfdcd2; --grid:#ecebe5; --navy:#0f2a3d; --amber:#b9842e;
+    --g-user:#f0f4f9; --g-input:#f0f4f9; --g-blue:#4285F4; --g-purple:#9B72CB;
+    --ok:#1f7a4d; --ok-bg:#e6f4ec; --bad:#a63d32; --bad-bg:#fbeae7; --wait:#8a6212; --wait-bg:#fff6e5;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
+  html[data-lang="es"] .lang-en{ display:none; }
+  html[data-lang="en"] .lang-es{ display:none; }
+  .wrap{ max-width:900px; margin:0 auto; padding:24px 16px 40px; }
+  h1{ font-family:Georgia,"Times New Roman",serif; color:var(--navy); margin:0; font-size:1.6rem; line-height:1.25; }
+  .top{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .back{ color:var(--navy); text-decoration:none; font-size:.92rem; }
+  .langs button{ border:1px solid var(--line); background:var(--card); color:var(--ink); padding:5px 12px; border-radius:20px; cursor:pointer; font-size:.85rem; }
+  html[data-lang="es"] #btn-es, html[data-lang="en"] #btn-en{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .sub{ color:var(--ink-soft); margin:6px 0 4px; }
+  .aviso{ display:inline-block; background:#fff6e5; color:#7a5a12; border:1px solid #efd9a7; border-radius:8px; padding:4px 10px; font-size:.82rem; margin:6px 0 16px; }
+
+  /* Ventana tipo Gemini */
+  .gemini{ background:var(--card); border:1px solid var(--line); border-radius:18px; display:flex; flex-direction:column; height:640px; overflow:hidden; }
+  .g-barra{ display:flex; align-items:center; gap:8px; padding:12px 18px; border-bottom:1px solid var(--grid); font-size:.95rem; color:var(--ink-soft); }
+  .g-barra b{ color:var(--ink); font-weight:600; }
+  .g-barra .agente{ margin-left:auto; font-size:.8rem; background:var(--g-user); color:var(--ink-soft); border-radius:12px; padding:2px 10px; }
+  .g-msgs{ flex:1; overflow-y:auto; padding:20px 18px 8px; display:flex; flex-direction:column; gap:18px; }
+  .g-hola{ margin:auto 0; text-align:left; padding:0 6px; }
+  .g-hola .saludo{ font-size:2rem; font-weight:600; line-height:1.2; background:linear-gradient(90deg,var(--g-blue),var(--g-purple),#d96570); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .g-hola .pregunta{ font-size:1.5rem; color:#b4b9c0; font-weight:500; line-height:1.3; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chips button{ border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; padding:8px 12px; cursor:pointer; font-size:.86rem; text-align:left; }
+  .chips button:hover, .chips button:focus-visible{ background:var(--g-user); outline:none; }
+  .chips button:disabled{ opacity:.45; cursor:default; }
+  .u{ align-self:flex-end; background:var(--g-user); border-radius:18px 4px 18px 18px; padding:9px 16px; max-width:80%; font-size:.95rem; }
+  .m{ display:grid; grid-template-columns:28px 1fr; gap:12px; align-items:start; }
+  .m .chispa{ width:28px; height:28px; display:grid; place-items:center; }
+  .m .cuerpo{ min-width:0; font-size:.94rem; }
+  .razon{ border:1px solid var(--grid); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:#fbfcfd; }
+  .razon-cab{ font-size:.82rem; color:var(--ink-muted); font-weight:600; margin-bottom:4px; }
+  .razon ol{ list-style:none; margin:0; padding:0; }
+  .razon li{ display:grid; grid-template-columns:20px 1fr; gap:8px; padding:4px 0; font-size:.86rem; color:var(--ink-soft); }
+  .razon li b{ color:var(--ink); font-weight:600; }
+  .razon .fuente{ color:var(--ink-muted); }
+  .ico{ width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:.7rem; font-weight:700; margin-top:1px; }
+  .ico.ok{ background:var(--ok-bg); color:var(--ok); }
+  .ico.bad{ background:var(--bad-bg); color:var(--bad); }
+  .ico.wait{ background:var(--wait-bg); color:var(--wait); }
+  .ico.run{ border:2px solid var(--grid); border-top-color:var(--g-blue); animation:gira .8s linear infinite; }
+  @keyframes gira{ to{ transform:rotate(360deg); } }
+  .res-cab{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:4px; }
+  .res-cab b{ color:var(--navy); }
+  .estado{ display:inline-block; border-radius:10px; padding:1px 9px; font-size:.76rem; font-weight:600; }
+  .estado.lista{ background:var(--ok-bg); color:var(--ok); }
+  .estado.descartada{ background:var(--bad-bg); color:var(--bad); }
+  .estado.pendiente{ background:var(--wait-bg); color:var(--wait); }
+  .datos{ display:grid; grid-template-columns:auto 1fr; gap:2px 14px; font-size:.88rem; margin:8px 0 0; }
+  .datos dt{ color:var(--ink-muted); } .datos dd{ margin:0; }
+  .valida{ margin-top:10px; color:var(--wait); font-size:.82rem; font-weight:600; }
+  .g-entrada{ padding:10px 14px 14px; }
+  .g-form{ display:flex; align-items:center; gap:8px; background:var(--g-input); border-radius:28px; padding:6px 6px 6px 18px; }
+  .g-form input{ flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:.95rem; color:var(--ink); padding:8px 0; outline:none; }
+  .g-form button{ width:38px; height:38px; border-radius:50%; border:0; background:var(--navy); color:#fff; cursor:pointer; display:grid; place-items:center; flex:none; }
+  .g-form button:disabled{ background:#c5cad0; cursor:default; }
+  .g-nota{ text-align:center; font-size:.74rem; color:var(--ink-muted); margin-top:6px; }
+  @media (max-width:560px){ .gemini{ height:600px; } .g-hola .saludo{ font-size:1.6rem; } .g-hola .pregunta{ font-size:1.2rem; } }
+  @media (prefers-reduced-motion:reduce){ .ico.run{ animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html#proyectos"><span class="lang-es">← Volver al portafolio</span><span class="lang-en">← Back to portfolio</span></a>
+    <div class="langs"><button id="btn-es" type="button">ES</button> <button id="btn-en" type="button">EN</button></div>
+  </div>
+  <h1><span class="lang-es">Agente preparador de leads</span><span class="lang-en">Lead qualification agent</span></h1>
+  <p class="sub">
+    <span class="lang-es">Se le escribe un dominio en el chat de Gemini Enterprise y el agente hace las seis revisiones que antes eran manuales. La persona valida el resultado ahí mismo.</span>
+    <span class="lang-en">You type a domain in the Gemini Enterprise chat and the agent runs the six checks that used to be manual. A person validates the result right there.</span>
+  </p>
+  <div class="aviso"><span class="lang-es">Demo con empresas y datos ficticios. Solo responde por las empresas de ejemplo.</span><span class="lang-en">Demo with fictitious companies and data. It only answers for the sample companies.</span></div>
+
+  <div class="gemini">
+    <div class="g-barra">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#chispa"/></svg>
+      <b>Gemini Enterprise</b>
+      <span class="agente"><span class="lang-es">Agente: Preparador de leads</span><span class="lang-en">Agent: Lead preparer</span></span>
+    </div>
+    <div class="g-msgs" id="msgs" aria-live="polite"></div>
+    <div class="g-entrada">
+      <form class="g-form" id="form">
+        <input id="entrada" type="text" autocomplete="off" aria-label="Dominio">
+        <button id="enviar" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20.5v-17L22 12 3 20.5zm2-3.1L16.9 12 5 6.6v4.1l6 1.3-6 1.3v4.1z"/></svg></button>
+      </form>
+      <div class="g-nota"><span class="lang-es">El agente puede equivocarse. Una persona valida cada resultado.</span><span class="lang-en">The agent can make mistakes. A person validates every result.</span></div>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#9B72CB"/></linearGradient>
+    <path id="chispa" fill="url(#gem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var lang = "es";
+
+  // Las seis revisiones y la fuente que consulta cada una.
+  var PASOS = [
+    { nom:{ es:"Identificar empresa", en:"Identify company" }, fuente:{ es:"Búsqueda web", en:"Web search" } },
+    { nom:{ es:"Revisar su correo", en:"Check its email" }, fuente:{ es:"Servidor de correo", en:"Mail server" } },
+    { nom:{ es:"Base histórica", en:"History" }, fuente:{ es:"Base histórica", en:"History base" } },
+    { nom:{ es:"Consultar el CRM", en:"Check the CRM" }, fuente:{ es:"BigQuery", en:"BigQuery" } },
+    { nom:{ es:"Revisar riesgo", en:"Check risk" }, fuente:{ es:"Listas restrictivas", en:"Restricted lists" } },
+    { nom:{ es:"Datos de contacto", en:"Contact data" }, fuente:{ es:"Fuentes de contacto", en:"Contact sources" } }
+  ];
+
+  var SIGUE = {
+    correo:{ es:"El correo es de Google. Sigue.", en:"Email runs on Google. Continue." },
+    historia:{ es:"No aparece en la base histórica.", en:"Not in the history base." },
+    crm:{ es:"No es cliente ni está duplicada.", en:"Not a customer and not a duplicate." },
+    riesgo:{ es:"Sin coincidencias. La consulta oficial queda para la persona.", en:"No matches. The official check stays with the person." }
+  };
+
+  // Empresas ficticias. "fin" es la revisión donde el agente se detiene.
+  var EMPRESAS = [
+    { nombre:"Textiles Aurora", dominio:"aurora-textil.demo", pais:{ es:"Colombia", en:"Colombia" }, estado:"lista",
+      pasos:[{ es:"Encontré el sitio web y la identificación fiscal.", en:"Found the website and the tax ID." }, SIGUE.correo, SIGUE.historia, SIGUE.crm, SIGUE.riesgo,
+             { es:"Teléfono, ciudad, actividad y persona de contacto encontrados.", en:"Phone, city, activity, and contact person found." }],
+      motivo:{ es:"Cumple el perfil y tiene datos completos.", en:"Fits the profile and has complete data." },
+      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo en","Email on","Google"],["Teléfono","Phone","+57 601 555 0101"],["Actividad","Activity",{ es:"Manufactura textil", en:"Textile manufacturing" }],["Contacto","Contact",{ es:"Gerente administrativa", en:"Administrative manager" }]] },
+    { nombre:"Comercial Brisa", dominio:"brisa-comercial.demo", pais:{ es:"México", en:"Mexico" }, estado:"descartada", fin:1,
+      pasos:[{ es:"Encontré el sitio web de la empresa.", en:"Found the company website." },
+             { es:"El correo usa otro proveedor. Descarto.", en:"Email uses another provider. Discarded." }],
+      motivo:{ es:"Usa otro proveedor de correo.", en:"Uses another email provider." },
+      datos:[["País","Country",{ es:"México", en:"Mexico" }]] },
+    { nombre:"Logística Pino Alto", dominio:"pinoalto-log.demo", pais:{ es:"Perú", en:"Peru" }, estado:"descartada", fin:2,
+      pasos:[{ es:"Encontré el sitio web de la empresa.", en:"Found the company website." }, SIGUE.correo,
+             { es:"Ya está en la base histórica. Descarto.", en:"Already in the history base. Discarded." }],
+      motivo:{ es:"Ya fue trabajada antes.", en:"Already worked before." },
+      datos:[["País","Country",{ es:"Perú", en:"Peru" }],["Correo en","Email on","Google"]] },
+    { nombre:"Clínica Vereda Azul", dominio:"veredazul.demo", pais:{ es:"Colombia", en:"Colombia" }, estado:"pendiente", fin:3,
+      pasos:[{ es:"Encontré el sitio web de la empresa.", en:"Found the company website." }, SIGUE.correo, SIGUE.historia,
+             { es:"Hay un registro parecido que no puedo confirmar.", en:"There is a similar record I cannot confirm." }],
+      motivo:{ es:"Hay un registro parecido en el CRM que no pude confirmar. No la apruebo ni la descarto.", en:"There is a similar CRM record I could not confirm. I neither approve nor discard it." },
+      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo en","Email on","Google"]] },
+    { nombre:"Distribuidora Ceiba", dominio:"ceiba-dist.demo", pais:{ es:"Colombia", en:"Colombia" }, estado:"lista",
+      pasos:[{ es:"Encontré el sitio web y la identificación fiscal.", en:"Found the website and the tax ID." }, SIGUE.correo, SIGUE.historia, SIGUE.crm, SIGUE.riesgo,
+             { es:"Teléfono, ciudad y actividad encontrados. Sin persona de contacto.", en:"Phone, city, and activity found. No contact person." }],
+      motivo:{ es:"Cumple el perfil. No hallé la persona de contacto.", en:"Fits the profile. I did not find the contact person." },
+      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo en","Email on","Google"],["Teléfono","Phone","+57 604 555 0188"],["Actividad","Activity",{ es:"Distribución de alimentos", en:"Food distribution" }]] }
+  ];
+
+  var ESTADOS = { lista:{ es:"Lista para llamar", en:"Ready to call" }, descartada:{ es:"Descartada", en:"Discarded" }, pendiente:{ es:"Pendiente", en:"Pending" } };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function T(o){ return typeof o === "string" ? o : o[lang]; }
+  var lento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function espera(ms){ return new Promise(function(r){ setTimeout(r, lento ? ms : 60); }); }
+  function nodo(tag, cls, texto){ var e = document.createElement(tag); if(cls) e.className = cls; if(texto !== undefined) e.textContent = texto; return e; }
+  function chispa(){ var d = nodo("div", "chispa"); d.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#chispa"/></svg>'; return d; }
+
+  // Conversación: turnos de la persona y del agente.
+  var turnos = [], ocupado = false;
+
+  function buscar(texto){
+    var t = texto.toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+    if(!t) return null;
+    return EMPRESAS.filter(function(e){ return e.dominio === t || e.dominio.indexOf(t) === 0 || e.nombre.toLowerCase().indexOf(t) >= 0; })[0] || null;
+  }
+
+  function pintar(){
+    var c = $("msgs"); c.innerHTML = "";
+    if(!turnos.length){
+      var h = nodo("div", "g-hola");
+      h.appendChild(nodo("div", "saludo", T({ es:"Hola", en:"Hello" })));
+      h.appendChild(nodo("div", "pregunta", T({ es:"¿Qué empresa preparo? Escríbeme su dominio.", en:"Which company should I prepare? Type its domain." })));
+      var ch = nodo("div", "chips");
+      EMPRESAS.forEach(function(e){
+        var b = nodo("button", "", e.dominio); b.type = "button";
+        b.addEventListener("click", function(){ enviar(e.dominio); });
+        ch.appendChild(b);
+      });
+      h.appendChild(ch); c.appendChild(h); return;
+    }
+    turnos.forEach(function(t){
+      if(t.tipo === "u"){ c.appendChild(nodo("div", "u", t.texto)); return; }
+      var m = nodo("div", "m"); m.appendChild(chispa());
+      var cu = nodo("div", "cuerpo");
+      if(!t.e){
+        cu.appendChild(nodo("p", "", T({ es:"No encuentro esa empresa en esta demo. Prueba con uno de estos dominios de ejemplo:", en:"I cannot find that company in this demo. Try one of these sample domains:" })));
+        var ch = nodo("div", "chips");
+        EMPRESAS.forEach(function(e){
+          var b = nodo("button", "", e.dominio); b.type = "button"; b.disabled = ocupado;
+          b.addEventListener("click", function(){ enviar(e.dominio); });
+          ch.appendChild(b);
+        });
+        cu.appendChild(ch); m.appendChild(cu); c.appendChild(m); return;
+      }
+      var e = t.e, fin = e.fin === undefined ? PASOS.length - 1 : e.fin;
+      var r = nodo("div", "razon");
+      r.appendChild(nodo("div", "razon-cab", t.listo ? T({ es:"Revisiones hechas", en:"Checks done" }) : T({ es:"Revisando · ", en:"Checking · " }) + Math.min(t.hechos + 1, fin + 1) + T({ es:" de 6", en:" of 6" })));
+      var ol = nodo("ol");
+      for(var i = 0; i <= Math.min(t.hechos, fin); i++){
+        var li = nodo("li"), ic = nodo("span", "ico"), tx = nodo("span");
+        if(i === t.hechos && !t.listo){ ic.className = "ico run"; }
+        else if(i === fin && e.estado === "descartada"){ ic.className = "ico bad"; ic.textContent = "✕"; }
+        else if(i === fin && e.estado === "pendiente"){ ic.className = "ico wait"; ic.textContent = "!"; }
+        else { ic.className = "ico ok"; ic.textContent = "✓"; }
+        var b = nodo("b", "", (i + 1) + ". " + T(PASOS[i].nom));
+        tx.appendChild(b);
+        tx.appendChild(nodo("span", "fuente", " · " + T(PASOS[i].fuente)));
+        if(i < t.hechos || t.listo) tx.appendChild(document.createTextNode(": " + T(e.pasos[i])));
+        li.appendChild(ic); li.appendChild(tx); ol.appendChild(li);
+      }
+      r.appendChild(ol); cu.appendChild(r);
+      if(t.listo){
+        var cab = nodo("div", "res-cab");
+        cab.appendChild(nodo("b", "", e.nombre));
+        cab.appendChild(nodo("span", "estado " + e.estado, T(ESTADOS[e.estado])));
+        cu.appendChild(cab);
+        cu.appendChild(nodo("div", "", T(e.motivo)));
+        var dl = nodo("dl", "datos");
+        e.datos.forEach(function(d){ dl.appendChild(nodo("dt", "", lang === "es" ? d[0] : d[1])); dl.appendChild(nodo("dd", "", T(d[2]))); });
+        cu.appendChild(dl);
+        cu.appendChild(nodo("div", "valida", T({ es:"Revisa el resultado y valídalo antes de asignar el lead.", en:"Review the result and validate it before assigning the lead." })));
+      }
+      m.appendChild(cu); c.appendChild(m);
+    });
+    c.scrollTop = c.scrollHeight;
+  }
+
+  function bloquear(si){
+    ocupado = si;
+    $("entrada").disabled = si; $("enviar").disabled = si;
+    Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function(b){ b.disabled = si; });
+  }
+
+  async function enviar(texto){
+    texto = String(texto || "").trim();
+    if(!texto || ocupado) return;
+    $("entrada").value = "";
+    turnos.push({ tipo:"u", texto:texto });
+    var e = buscar(texto);
+    var t = { tipo:"m", e:e, hechos:0, listo:false };
+    bloquear(true); pintar();
+    await espera(500);
+    turnos.push(t);
+    if(e){
+      var fin = e.fin === undefined ? PASOS.length - 1 : e.fin;
+      for(var i = 0; i <= fin; i++){
+        t.hechos = i; pintar();
+        await espera(850);
+      }
+      t.hechos = fin; t.listo = true;
+    }
+    bloquear(false); pintar();
+    $("entrada").focus({ preventScroll:true });
+  }
+
+  function setLang(l){
+    lang = l;
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l);
+    $("entrada").placeholder = T({ es:"Escribe un dominio, por ejemplo aurora-textil.demo", en:"Type a domain, for example aurora-textil.demo" });
+    pintar();
+  }
+
+  $("form").addEventListener("submit", function(ev){ ev.preventDefault(); enviar($("entrada").value); });
+  $("btn-es").addEventListener("click", function(){ setLang("es"); });
+  $("btn-en").addEventListener("click", function(){ setLang("en"); });
+  setLang("es");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de analítica de producto · Demo</title>
+<meta name="description" content="Demo con datos ficticios de un agente de analítica conversacional que analiza el uso de un producto.">
+<style>
+  :root{
+    --bg:#f8f7f3; --card:#ffffff; --ink:#1c2630; --ink-soft:#4a5a68; --ink-muted:#6b7884;
+    --line:#dfdcd2; --grid:#ecebe5; --navy:#0f2a3d; --navy-soft:#1f425c; --amber:#b9842e;
+    --series-1:#2a78d6;
+    --user-bg:#0f2a3d; --agent-bg:#ffffff;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
+  html[data-lang="es"] .lang-en{ display:none; }
+  html[data-lang="en"] .lang-es{ display:none; }
+  .wrap{ max-width:900px; margin:0 auto; padding:24px 16px 40px; }
+  h1{ font-family:Georgia,"Times New Roman",serif; color:var(--navy); margin:0; font-size:1.6rem; line-height:1.25; }
+  .top{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .back{ color:var(--navy); text-decoration:none; font-size:.92rem; }
+  .langs button{ border:1px solid var(--line); background:var(--card); color:var(--ink); padding:5px 12px; border-radius:20px; cursor:pointer; font-size:.85rem; }
+  html[data-lang="es"] #btn-es, html[data-lang="en"] #btn-en{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .sub{ color:var(--ink-soft); margin:6px 0 4px; }
+  .aviso{ display:inline-block; background:#fff6e5; color:#7a5a12; border:1px solid #efd9a7; border-radius:8px; padding:4px 10px; font-size:.82rem; margin:6px 0 16px; }
+  .chat{ background:var(--card); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column; min-height:440px; }
+  .chat-head{ display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .avatar{ width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem; flex:none; }
+  .chat-head b{ color:var(--navy); }
+  .chat-head small{ display:block; color:var(--ink-muted); }
+  .msgs{ flex:1; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .vacio{ color:var(--ink-muted); text-align:center; margin:auto; max-width:420px; font-size:.92rem; }
+  .msg{ max-width:88%; padding:10px 14px; border-radius:14px; font-size:.93rem; }
+  .msg.user{ align-self:flex-end; background:var(--user-bg); color:#fff; border-bottom-right-radius:4px; }
+  .msg.agent{ align-self:flex-start; background:var(--agent-bg); border:1px solid var(--line); border-bottom-left-radius:4px; width:88%; }
+  .msg.agent p{ margin:0 0 8px; }
+  .pasos{ color:var(--ink-muted); font-size:.82rem; font-style:italic; }
+  .como{ margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); color:var(--ink-muted); font-size:.8rem; }
+  .sugerencias{ display:flex; flex-wrap:wrap; gap:8px; padding:12px 16px; border-top:1px solid var(--line); }
+  .sugerencias button{ border:1px solid var(--line); background:#f6f5f0; color:var(--navy); padding:7px 12px; border-radius:18px; cursor:pointer; font-size:.86rem; text-align:left; }
+  .sugerencias button:hover, .sugerencias button:focus-visible{ border-color:var(--navy); outline:none; }
+  .sugerencias button:disabled{ opacity:.45; cursor:default; }
+  svg text{ font-family:inherit; }
+  .axis{ fill:var(--ink-muted); font-size:11px; }
+  .vlabel{ fill:var(--ink-soft); font-size:11px; font-variant-numeric:tabular-nums; }
+  table{ border-collapse:collapse; font-size:.84rem; width:100%; margin:4px 0 6px; }
+  th,td{ padding:6px 8px; border-bottom:1px solid var(--grid); text-align:left; }
+  th{ color:var(--ink-soft); font-weight:600; background:#f6f5f0; }
+  td.num, th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .tabla-wrap{ overflow-x:auto; }
+  .heat td.num{ text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html#proyectos"><span class="lang-es">← Volver al portafolio</span><span class="lang-en">← Back to portfolio</span></a>
+    <div class="langs"><button id="btn-es" type="button">ES</button> <button id="btn-en" type="button">EN</button></div>
+  </div>
+  <h1><span class="lang-es">Agente de analítica de producto</span><span class="lang-en">Product analytics agent</span></h1>
+  <p class="sub">
+    <span class="lang-es">Un agente de IA que analiza el comportamiento de otro agente. El comité de producto le pregunta en lenguaje natural y el agente responde con cifras calculadas, nunca de memoria.</span>
+    <span class="lang-en">An AI agent that analyzes the behavior of another agent. The product committee asks in plain language and the agent answers with calculated figures, never from memory.</span>
+  </p>
+  <div class="aviso"><span class="lang-es">Demo con datos y empresas ficticias. Muestra cómo responde el agente, no cifras reales.</span><span class="lang-en">Demo with fictitious data and companies. It shows how the agent answers, not real figures.</span></div>
+
+  <div class="chat">
+    <div class="chat-head">
+      <div class="avatar">IA</div>
+      <div><b><span class="lang-es">Analítica de producto</span><span class="lang-en">Product analytics</span></b>
+        <small><span class="lang-es">Gemini Enterprise · Conversational Analytics de BigQuery</span><span class="lang-en">Gemini Enterprise · BigQuery Conversational Analytics</span></small></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite">
+      <div class="vacio" id="vacio"><span class="lang-es">Elige una pregunta de abajo para ver cómo responde el agente.</span><span class="lang-en">Pick a question below to see how the agent answers.</span></div>
+    </div>
+    <div class="sugerencias" id="sugerencias"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  var lang = "es";
+  var historial = [];
+
+  // Datos ficticios.
+  var PREGUNTAS = [
+    {
+      id:"activos",
+      q:{ es:"¿Cuántos usuarios activos tuvimos en octubre frente a septiembre?", en:"How many active users did we have in October versus September?" },
+      pasos:{ es:"Resuelvo las fechas de octubre y septiembre y llamo a la función de volumen por mes.", en:"I resolve the October and September dates and call the monthly volume function." },
+      texto:{ es:["En **octubre** hubo **42 usuarios activos**, 7 más que en septiembre (35), un alza del 20 %.", "Es el cuarto mes seguido de crecimiento, salvo agosto."],
+              en:["In **October** there were **42 active users**, 7 more than in September (35), a 20% increase.", "It is the fourth month of growth, except for August."] },
+      viz:"barras",
+      datos:{ etiquetas:{ es:["may","jun","jul","ago","sep","oct"], en:["May","Jun","Jul","Aug","Sep","Oct"] }, valores:[18,24,31,27,35,42] },
+      como:{ es:"Usuario activo: tuvo una conversación de 5 o más mensajes después de su primer día. Fuente: función de volumen, granularidad mes.",
+             en:"Active user: had a conversation of 5 or more messages after their first day. Source: volume function, monthly granularity." }
+    },
+    {
+      id:"retencion",
+      q:{ es:"¿Cómo va la retención de los clientes que empezaron en julio, agosto y septiembre?", en:"How is retention for customers who started in July, August, and September?" },
+      pasos:{ es:"Llamo a la función de retención por cohorte mensual, desde la primera interacción.", en:"I call the retention function by monthly cohort, from first interaction." },
+      texto:{ es:["La cohorte de **septiembre** retiene mejor: **55 %** sigue activa en la semana 2, contra 44 % en agosto.", "Agosto es la cohorte más débil en todas las semanas."],
+              en:["The **September** cohort retains best: **55%** is still active in week 2, versus 44% in August.", "August is the weakest cohort in every week."] },
+      viz:"calor",
+      datos:{ cohortes:{ es:["julio","agosto","septiembre"], en:["July","August","September"] }, personas:[20,16,22], semanas:[[60,45,40,35],[56,44,38,31],[64,55,50,null]] },
+      como:{ es:"Retención: personas del grupo que vuelven a escribir en cada semana, sobre el total del grupo. Septiembre aún no cumple 4 semanas.",
+             en:"Retention: people in the group who write again each week, over the group total. September has not reached week 4 yet." }
+    },
+    {
+      id:"riesgo",
+      q:{ es:"¿Qué clientes están en riesgo de dejar de usar el agente?", en:"Which customers are at risk of dropping the agent?" },
+      pasos:{ es:"Llamo a la función de personas con el estado «en riesgo» y agrupo por empresa.", en:"I call the people function with the \"at risk\" status and group by company." },
+      texto:{ es:["Hay **4 empresas en riesgo**. **Clínica Norte** lleva 21 días sin escribir y era de las más activas: es la primera a contactar."],
+              en:["There are **4 companies at risk**. **Clínica Norte** has gone 21 days without writing and was among the most active: contact it first."] },
+      viz:"tabla",
+      datos:{ cols:{ es:["Empresa","Días sin uso","Conversaciones totales"], en:["Company","Days inactive","Total conversations"] },
+              filas:[["Clínica Norte",21,38],["Grupo Delta",15,12],["Logística Sur",12,9],["Empresa Andina",9,17]] },
+      como:{ es:"En riesgo: activado que lleva 8 días o más sin mensajes. A los 45 días pasa a perdido.",
+             en:"At risk: an activated user with 8 or more days without messages. At 45 days it becomes lost." }
+    },
+    {
+      id:"fallas",
+      q:{ es:"¿Qué acciones del agente fallan más?", en:"Which agent actions fail the most?" },
+      pasos:{ es:"Llamo a la función de acciones del último mes y calculo la tasa de falla por tipo.", en:"I call the actions function for the last month and compute the failure rate by type." },
+      texto:{ es:["**Buscar correos** es la acción que más falla: **6 %** de las veces. El error más frecuente es un permiso insuficiente en la cuenta del cliente."],
+              en:["**Search emails** is the action that fails the most: **6%** of the time. The most frequent error is missing permission on the customer account."] },
+      viz:"barrasH",
+      datos:{ etiquetas:{ es:["Buscar correos","Asignar unidad","Listar dispositivos","Enviar alerta"], en:["Search emails","Assign unit","List devices","Send alert"] }, valores:[6,4,3,1] },
+      como:{ es:"Tasa de falla: acciones fallidas sobre acciones ejecutadas de ese tipo, en el último mes.",
+             en:"Failure rate: failed actions over executed actions of that type, in the last month." }
+    }
+  ];
+
+  function T(o){ return o[lang]; }
+  function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function txt(parent, x, y, s, cls, anchor){ var t = el("text", { x:x, y:y, "class":cls, "text-anchor":anchor || "middle" }, parent); t.textContent = s; return t; }
+  function conNegrita(p, s){
+    s.split(/(\*\*[^*]+\*\*)/).forEach(function(part){
+      if(/^\*\*/.test(part)){ var b = document.createElement("strong"); b.textContent = part.slice(2, -2); p.appendChild(b); }
+      else if(part) p.appendChild(document.createTextNode(part));
+    });
+  }
+  function pct(v){ return v + (lang === "es" ? " %" : "%"); }
+  function barraRedondeada(x, y, w, h){
+    var r = Math.min(4, h, w / 2);
+    return "M" + x + "," + (y + h) + " V" + (y + r) + " Q" + x + "," + y + " " + (x + r) + "," + y + " H" + (x + w - r) + " Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + " V" + (y + h) + " Z";
+  }
+
+  function vizBarras(d){
+    var W = 460, H = 190, m = { l:30, r:8, t:18, b:24 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var svg = el("svg", { viewBox:"0 0 " + W + " " + H, width:"100%", role:"img", "aria-label":T({ es:"Usuarios activos por mes", en:"Active users per month" }) });
+    var top = 50, gw = iw / d.valores.length, bw = Math.min(34, gw - 16);
+    [0,25,50].forEach(function(v){ var y = m.t + ih - ih * v / top; el("line", { x1:m.l, x2:W - m.r, y1:y, y2:y, stroke:"var(--grid)" }, svg); txt(svg, m.l - 6, y + 4, v, "axis", "end"); });
+    d.valores.forEach(function(v, i){
+      var h = ih * v / top, x = m.l + gw * i + (gw - bw) / 2, y = m.t + ih - h;
+      el("path", { d:barraRedondeada(x, y, bw, h), fill:"var(--series-1)" }, svg);
+      txt(svg, x + bw / 2, y - 5, v, "vlabel");
+      txt(svg, x + bw / 2, H - 6, T(d.etiquetas)[i], "axis");
+    });
+    return svg;
+  }
+  function vizBarrasH(d){
+    var W = 460, filas = d.valores.length, alto = 30, m = { l:150, r:40 }, H = filas * alto + 8, iw = W - m.l - m.r;
+    var svg = el("svg", { viewBox:"0 0 " + W + " " + H, width:"100%", role:"img", "aria-label":T({ es:"Tasa de falla por acción", en:"Failure rate by action" }) });
+    var max = 8;
+    d.valores.forEach(function(v, i){
+      var y = 4 + i * alto, w = iw * v / max;
+      txt(svg, m.l - 10, y + 17, T(d.etiquetas)[i], "axis", "end");
+      el("rect", { x:m.l, y:y + 5, width:w, height:alto - 12, rx:4, fill:"var(--series-1)" }, svg);
+      txt(svg, m.l + w + 6, y + 17, pct(v), "vlabel", "start");
+    });
+    return svg;
+  }
+  function tabla(cabeza, filas, clase){
+    var wrap = document.createElement("div"); wrap.className = "tabla-wrap";
+    var t = document.createElement("table"); if(clase) t.className = clase;
+    var tr = document.createElement("tr");
+    cabeza.forEach(function(c, i){ var th = document.createElement("th"); th.textContent = c; if(i) th.className = "num"; tr.appendChild(th); });
+    t.appendChild(tr);
+    filas.forEach(function(f){
+      var r = document.createElement("tr");
+      f.forEach(function(c, i){
+        var td = document.createElement("td"); if(i) td.className = "num";
+        if(c && typeof c === "object"){ td.textContent = c.texto; td.style.background = c.fondo; td.style.color = c.color; }
+        else td.textContent = c;
+        r.appendChild(td);
+      });
+      t.appendChild(r);
+    });
+    wrap.appendChild(t);
+    return wrap;
+  }
+  function vizCalor(d){
+    // Escala secuencial de un solo tono: más retención, más oscuro.
+    var pasos = ["#e6f0fb","#c3dbf5","#93bdeb","#5d98dd","#2a78d6"];
+    function celda(v){
+      if(v === null) return { texto:"n/d", fondo:"transparent", color:"var(--ink-muted)" };
+      var i = Math.min(4, Math.floor((v - 30) / 8));
+      if(i < 0) i = 0;
+      return { texto:pct(v), fondo:pasos[i], color:i >= 3 ? "#fff" : "var(--ink)" };
+    }
+    var cab = [T({ es:"Cohorte", en:"Cohort" }), T({ es:"Personas", en:"People" }), T({ es:"Semana 1", en:"Week 1" }), T({ es:"Semana 2", en:"Week 2" }), T({ es:"Semana 3", en:"Week 3" }), T({ es:"Semana 4", en:"Week 4" })];
+    var filas = T(d.cohortes).map(function(c, i){ return [c, d.personas[i]].concat(d.semanas[i].map(celda)); });
+    return tabla(cab, filas, "heat");
+  }
+
+  function respuesta(p){
+    var m = document.createElement("div"); m.className = "msg agent";
+    var pasos = document.createElement("p"); pasos.className = "pasos"; pasos.textContent = T(p.pasos); m.appendChild(pasos);
+    T(p.texto).forEach(function(s){ var par = document.createElement("p"); conNegrita(par, s); m.appendChild(par); });
+    if(p.viz === "barras") m.appendChild(vizBarras(p.datos));
+    if(p.viz === "barrasH") m.appendChild(vizBarrasH(p.datos));
+    if(p.viz === "calor") m.appendChild(vizCalor(p.datos));
+    if(p.viz === "tabla") m.appendChild(tabla(T(p.datos.cols), p.datos.filas));
+    var como = document.createElement("div"); como.className = "como";
+    como.textContent = T({ es:"Cómo lo calculé: ", en:"How I calculated it: " }) + T(p.como);
+    m.appendChild(como);
+    return m;
+  }
+  function pintar(){
+    var cont = document.getElementById("msgs");
+    cont.querySelectorAll(".msg").forEach(function(n){ n.remove(); });
+    document.getElementById("vacio").hidden = historial.length > 0;
+    historial.forEach(function(id){
+      var p = PREGUNTAS.filter(function(x){ return x.id === id; })[0];
+      var u = document.createElement("div"); u.className = "msg user"; u.textContent = T(p.q); cont.appendChild(u);
+      cont.appendChild(respuesta(p));
+    });
+    var sug = document.getElementById("sugerencias"); sug.textContent = "";
+    PREGUNTAS.forEach(function(p){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = T(p.q);
+      b.disabled = historial.indexOf(p.id) >= 0;
+      b.addEventListener("click", function(){ historial.push(p.id); pintar(); cont.lastChild.scrollIntoView({ behavior:"smooth", block:"start" }); });
+      sug.appendChild(b);
+    });
+  }
+  function setLang(l){ lang = l; document.documentElement.setAttribute("data-lang", l); document.documentElement.setAttribute("lang", l); pintar(); }
+  document.getElementById("btn-es").addEventListener("click", function(){ setLang("es"); });
+  document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
+  pintar();
+})();
+</script>
+</body>
+</html>
