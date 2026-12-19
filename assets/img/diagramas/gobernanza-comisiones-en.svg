@@ -11,10 +11,10 @@
 <path d="M296.0,121.0 L317.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
 <rect x="320.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
 <text x="322.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">2</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIwLjk4ZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI2MiI+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0iTTI1NS44NzggMTMzLjQ1MWMwLTEwLjczNC0uODcxLTE4LjU2Ny0yLjc1Ni0yNi42OUgxMzAuNTV2NDguNDQ4aDcxLjk0N2MtMS40NSAxMi4wNC05LjI4MyAzMC4xNzItMjYuNjkgNDIuMzU2bC0uMjQ0IDEuNjIybDM4Ljc1NSAzMC4wMjNsMi42ODUuMjY4YzI0LjY1OS0yMi43NzQgMzguODc1LTU2LjI4MiAzOC44NzUtOTYuMDI3Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEzMC41NSAyNjEuMWMzNS4yNDggMCA2NC44MzktMTEuNjA1IDg2LjQ1My0zMS42MjJsLTQxLjE5Ni0zMS45MTNjLTExLjAyNCA3LjY4OC0yNS44MiAxMy4wNTUtNDUuMjU3IDEzLjA1NWMtMzQuNTIzIDAtNjMuODI0LTIyLjc3My03NC4yNjktNTQuMjVsLTEuNTMxLjEzbC00MC4yOTggMzEuMTg3bC0uNTI3IDEuNDY1QzM1LjM5MyAyMzEuNzk4IDc5LjQ5IDI2MS4xIDEzMC41NSAyNjEuMSIvPjxwYXRoIGZpbGw9IiNmYmJjMDUiIGQ9Ik01Ni4yODEgMTU2LjM3Yy0yLjc1Ni04LjEyMy00LjM1MS0xNi44MjctNC4zNTEtMjUuODJjMC04Ljk5NCAxLjU5NS0xNy42OTcgNC4yMDYtMjUuODJsLS4wNzMtMS43M0wxNS4yNiA3MS4zMTJsLTEuMzM1LjYzNUM1LjA3NyA4OS42NDQgMCAxMDkuNTE3IDAgMTMwLjU1czUuMDc3IDQwLjkwNSAxMy45MjUgNTguNjAyeiIvPjxwYXRoIGZpbGw9IiNlYjQzMzUiIGQ9Ik0xMzAuNTUgNTAuNDc5YzI0LjUxNCAwIDQxLjA1IDEwLjU4OSA1MC40NzkgMTkuNDM4bDM2Ljg0NC0zNS45NzRDMTk1LjI0NSAxMi45MSAxNjUuNzk4IDAgMTMwLjU1IDBDNzkuNDkgMCAzNS4zOTMgMjkuMzAxIDEzLjkyNSA3MS45NDdsNDIuMjExIDMyLjc4M2MxMC41OS0zMS40NzcgMzkuODkxLTU0LjI1MSA3NC40MTQtNTQuMjUxIi8+PC9zdmc+" x="393.0" y="62" width="30" height="30"/>
-<text x="408.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Vendor console</text>
-<text x="408.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">The real movement</text>
-<text x="408.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">of each subscription</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI2IiByeD0iMyIgZmlsbD0iIzBmMmEzZCIvPjxyZWN0IHg9IjkiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI2VhZDliNyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjE5IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiBmaWxsPSIjZmZmIi8+PC9zdmc+" x="393.0" y="62" width="30" height="30"/>
+<text x="408.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Contract activity</text>
+<text x="408.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">What really happened</text>
+<text x="408.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">with each contract</text>
 <path d="M498.0,121.0 L519.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
 <rect x="522.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#C5A065" stroke-width="2"/>
 <text x="524.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">3</text>
@@ -50,7 +50,7 @@
 <rect x="456.79999999999995" y="288" width="125.0" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="519.3" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Weighted add-on</text>
 <rect x="591.8" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
-<text x="644.4" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Usage rebate</text>
+<text x="644.4" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Usage incentive</text>
 <rect x="707.0" y="288" width="250.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="832.2" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Monthly history that does not move</text>
 <path d="M610.0,244 L610.0,204" fill="none" stroke="#C5A065" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#pt)"/>

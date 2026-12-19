@@ -128,7 +128,7 @@
   ];
 
   var SIGUE = {
-    correo:{ es:"El correo es de Google. Sigue.", en:"Email runs on Google. Continue." },
+    correo:{ es:"Tiene correo corporativo válido. Sigue.", en:"Has a valid business email. Continue." },
     historia:{ es:"No aparece en la base histórica.", en:"Not in the history base." },
     crm:{ es:"No es cliente ni está duplicada.", en:"Not a customer and not a duplicate." },
     riesgo:{ es:"Sin coincidencias. La consulta oficial queda para la persona.", en:"No matches. The official check stays with the person." }
@@ -140,27 +140,27 @@
       pasos:[{ es:"Encontré el sitio web y la identificación fiscal.", en:"Found the website and the tax ID." }, SIGUE.correo, SIGUE.historia, SIGUE.crm, SIGUE.riesgo,
              { es:"Teléfono, ciudad, actividad y persona de contacto encontrados.", en:"Phone, city, activity, and contact person found." }],
       motivo:{ es:"Cumple el perfil y tiene datos completos.", en:"Fits the profile and has complete data." },
-      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo en","Email on","Google"],["Teléfono","Phone","+57 601 555 0101"],["Actividad","Activity",{ es:"Manufactura textil", en:"Textile manufacturing" }],["Contacto","Contact",{ es:"Gerente administrativa", en:"Administrative manager" }]] },
+      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo","Email",{ es:"Corporativo", en:"Business" }],["Teléfono","Phone","+57 601 555 0101"],["Actividad","Activity",{ es:"Manufactura textil", en:"Textile manufacturing" }],["Contacto","Contact",{ es:"Gerente administrativa", en:"Administrative manager" }]] },
     { nombre:"Comercial Brisa", dominio:"brisa-comercial.demo", pais:{ es:"México", en:"Mexico" }, estado:"descartada", fin:1,
       pasos:[{ es:"Encontré el sitio web de la empresa.", en:"Found the company website." },
-             { es:"El correo usa otro proveedor. Descarto.", en:"Email uses another provider. Discarded." }],
-      motivo:{ es:"Usa otro proveedor de correo.", en:"Uses another email provider." },
+             { es:"No tiene correo corporativo. Descarto.", en:"No business email. Discarded." }],
+      motivo:{ es:"No tiene correo corporativo.", en:"Has no business email." },
       datos:[["País","Country",{ es:"México", en:"Mexico" }]] },
     { nombre:"Logística Pino Alto", dominio:"pinoalto-log.demo", pais:{ es:"Perú", en:"Peru" }, estado:"descartada", fin:2,
       pasos:[{ es:"Encontré el sitio web de la empresa.", en:"Found the company website." }, SIGUE.correo,
              { es:"Ya está en la base histórica. Descarto.", en:"Already in the history base. Discarded." }],
       motivo:{ es:"Ya fue trabajada antes.", en:"Already worked before." },
-      datos:[["País","Country",{ es:"Perú", en:"Peru" }],["Correo en","Email on","Google"]] },
+      datos:[["País","Country",{ es:"Perú", en:"Peru" }],["Correo","Email",{ es:"Corporativo", en:"Business" }]] },
     { nombre:"Clínica Vereda Azul", dominio:"veredazul.demo", pais:{ es:"Colombia", en:"Colombia" }, estado:"pendiente", fin:3,
       pasos:[{ es:"Encontré el sitio web de la empresa.", en:"Found the company website." }, SIGUE.correo, SIGUE.historia,
              { es:"Hay un registro parecido que no puedo confirmar.", en:"There is a similar record I cannot confirm." }],
       motivo:{ es:"Hay un registro parecido en el CRM que no pude confirmar. No la apruebo ni la descarto.", en:"There is a similar CRM record I could not confirm. I neither approve nor discard it." },
-      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo en","Email on","Google"]] },
+      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo","Email",{ es:"Corporativo", en:"Business" }]] },
     { nombre:"Distribuidora Ceiba", dominio:"ceiba-dist.demo", pais:{ es:"Colombia", en:"Colombia" }, estado:"lista",
       pasos:[{ es:"Encontré el sitio web y la identificación fiscal.", en:"Found the website and the tax ID." }, SIGUE.correo, SIGUE.historia, SIGUE.crm, SIGUE.riesgo,
              { es:"Teléfono, ciudad y actividad encontrados. Sin persona de contacto.", en:"Phone, city, and activity found. No contact person." }],
       motivo:{ es:"Cumple el perfil. No hallé la persona de contacto.", en:"Fits the profile. I did not find the contact person." },
-      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo en","Email on","Google"],["Teléfono","Phone","+57 604 555 0188"],["Actividad","Activity",{ es:"Distribución de alimentos", en:"Food distribution" }]] }
+      datos:[["País","Country",{ es:"Colombia", en:"Colombia" }],["Correo","Email",{ es:"Corporativo", en:"Business" }],["Teléfono","Phone","+57 604 555 0188"],["Actividad","Activity",{ es:"Distribución de alimentos", en:"Food distribution" }]] }
   ];
 
   var ESTADOS = { lista:{ es:"Lista para llamar", en:"Ready to call" }, descartada:{ es:"Descartada", en:"Discarded" }, pendiente:{ es:"Pendiente", en:"Pending" } };

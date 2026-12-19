@@ -12,7 +12,7 @@ tecnico:
 
 **Problema:** el equipo comercial pasó de cobrar comisiones por volumen a cobrarlas por rentabilidad. El cálculo se hacía a mano en hojas de cálculo, con criterios que cambiaban según el ejecutivo. El cálculo manual y el del sistema no daban lo mismo, y esa diferencia podía decidir si alguien cumplía o no su meta. Debajo había un problema de diseño: el CRM no tenía cómo registrar ciertos movimientos, así que cerca de un tercio de los registros quedaba mal clasificado.
 
-**Solución:** llevé las reglas del documento oficial del modelo a BigQuery y Dataform. Antes de automatizar, comparé el cálculo manual contra el del sistema, cliente por cliente, y separé cada diferencia según quién la corrige: datos, comercial, el CRM o la gerencia. Los indicadores del modelo son el margen bruto ganado, el cumplimiento de meta, la tasa de renovación, el add-on ponderado y el rebate de uso. Un registro con error no se corrige en silencio: queda en cuarentena, con su motivo y su responsable. El comité aprobó las reglas con evidencia, no con intuición.
+**Solución:** llevé las reglas del documento oficial del modelo a BigQuery y Dataform. Antes de automatizar, comparé el cálculo manual contra el del sistema, cliente por cliente, y separé cada diferencia según quién la corrige: datos, comercial, el CRM o la gerencia. Los indicadores del modelo son el margen bruto ganado, el cumplimiento de meta, la tasa de renovación, el add-on ponderado y el incentivo por uso. Un registro con error no se corrige en silencio: queda en cuarentena, con su motivo y su responsable. El comité aprobó las reglas con evidencia, no con intuición.
 
 ![Comisiones por rentabilidad con reglas explícitas](assets/img/diagramas/gobernanza-comisiones-es.svg)
 
@@ -28,7 +28,7 @@ Un CRM que se puede medir | Cerca de un tercio de los registros mal clasificados
 
 **Problem:** the sales team moved from volume-based to profitability-based commissions. The calculation was done by hand in spreadsheets, with criteria that changed by executive. The manual calculation and the system's did not match, and that gap could decide whether someone hit their target. Underneath was a design problem: the CRM had no way to record certain movements, so about one third of the records were misclassified.
 
-**Solution:** I brought the rules of the official model document into BigQuery and Dataform. Before automating, I compared the manual calculation with the system's, customer by customer, and sorted every difference by who fixes it: data, sales, the CRM, or management. The model's indicators are gross margin earned, target attainment, renewal rate, weighted add-on, and usage rebate. A record with an error is not fixed silently: it is quarantined, with its reason and owner. The committee approved the rules on evidence, not intuition.
+**Solution:** I brought the rules of the official model document into BigQuery and Dataform. Before automating, I compared the manual calculation with the system's, customer by customer, and sorted every difference by who fixes it: data, sales, the CRM, or management. The model's indicators are gross margin earned, target attainment, renewal rate, weighted add-on, and usage incentive. A record with an error is not fixed silently: it is quarantined, with its reason and owner. The committee approved the rules on evidence, not intuition.
 
 ![Profitability-based commissions with explicit rules](assets/img/diagramas/gobernanza-comisiones-en.svg)
 
