@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitor de gobierno de datos · Demo</title>
 <meta name="description" content="Demo con datos ficticios del monitor de cumplimiento de una política de gobierno de datos en BigQuery.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fuentes.css">
 <style>
   :root{
-    --bg:#f8f7f3; --card:#ffffff; --ink:#1c2630; --ink-soft:#4a5a68; --ink-muted:#6b7884;
-    --line:#dfdcd2; --grid:#ecebe5; --navy:#0f2a3d; --amber:#b9842e;
+    --bg:#F4F6F8; --card:#ffffff; --ink:#1c2630; --ink-soft:#4a5a68; --ink-muted:#6b7884;
+    --line:#D9DEE4; --grid:#ecebe5; --navy:#0A192F; --amber:#C5A065;
     --series-1:#2a78d6;   /* tablas creadas */
     --series-2:#1baf7a;   /* tablas conformes */
     --ok-bg:#e3f4ea; --ok-ink:#1d6b3f; --bad-bg:#fbe5e3; --bad-ink:#9c2b22;
@@ -16,11 +18,11 @@
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; }
-  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
+  body{ background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
   html[data-lang="es"] .lang-en{ display:none; }
   html[data-lang="en"] .lang-es{ display:none; }
   .wrap{ max-width:1080px; margin:0 auto; padding:24px 16px 48px; }
-  h1,h2{ font-family:Georgia,"Times New Roman",serif; color:var(--navy); margin:0; line-height:1.25; }
+  h1,h2{ font-family:"Playfair Display",Georgia,serif; color:var(--navy); margin:0; line-height:1.25; }
   h1{ font-size:1.7rem; }
   h2{ font-size:1.15rem; margin-bottom:12px; }
   .top{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:6px; }
@@ -85,8 +87,8 @@
   </div>
   <h1><span class="lang-es">Monitor de gobierno de datos</span><span class="lang-en">Data governance monitor</span></h1>
   <p class="sub">
-    <span class="lang-es">Cumplimiento de la política en BigQuery para las tablas creadas desde enero de 2026. Los datos salen del catálogo de Dataplex de toda la organización, procesado con Dataform. Una tabla cumple solo si tiene el nombre correcto y su etiqueta de dueño y centro de costo.</span>
-    <span class="lang-en">BigQuery policy compliance for tables created since January 2026. The data comes from the organization-wide Dataplex catalog, processed with Dataform. A table complies only if it has the right name and its owner and cost center label.</span>
+    <span class="lang-es">Cumplimiento de la política en BigQuery para las tablas nuevas. Los datos salen de un inventario automático de todas las tablas. Una tabla cumple solo si tiene el nombre correcto y su etiqueta de dueño y centro de costo.</span>
+    <span class="lang-en">BigQuery policy compliance for new tables. The data comes from an automated inventory of every table. A table complies only if it has the right name and its owner and cost center label.</span>
   </p>
   <div class="aviso"><span class="lang-es">Demo con datos ficticios. Reproduce la forma del tablero real, no sus cifras.</span><span class="lang-en">Demo with fictitious data. It mirrors the real dashboard's shape, not its figures.</span></div>
 
@@ -287,7 +289,7 @@
     }
     function mostrar(p, ev){
       guia.setAttribute("x1", p.x); guia.setAttribute("x2", p.x); guia.setAttribute("visibility", "visible");
-      mostrarTip(ev, MESES[lang][p.i] + " 2026", [[T("cumplimiento","compliance"), p.p === null ? "n/d" : fmtPct(p.p), "var(--series-1)"]]);
+      mostrarTip(ev, MESES[lang][p.i] + " 2026", [[T("cumplimiento","compliance"), p.p === null ? T("n/d","n/a") : fmtPct(p.p), "var(--series-1)"]]);
     }
     capaHit.addEventListener("pointermove", function(ev){ mostrar(cercano(ev), ev); });
     capaHit.addEventListener("focus", function(ev){ mostrar(pts[pts.length - 1], ev); });
@@ -309,7 +311,7 @@
       var tr = document.createElement("tr");
       celda(tr, MESES[lang][i] + " 2026");
       celda(tr, r[0], "td", "num"); celda(tr, r[1], "td", "num");
-      celda(tr, r[0] ? fmtPct(100 * r[1] / r[0]) : "n/d", "td", "num");
+      celda(tr, r[0] ? fmtPct(100 * r[1] / r[0]) : T("n/d","n/a"), "td", "num");
       t.appendChild(tr);
     });
   }

@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agente de analítica de producto · Demo</title>
 <meta name="description" content="Demo con datos ficticios de un agente de analítica conversacional que analiza el uso de un producto.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fuentes.css">
 <style>
   :root{
-    --bg:#f8f7f3; --card:#ffffff; --ink:#1c2630; --ink-soft:#4a5a68; --ink-muted:#6b7884;
-    --line:#dfdcd2; --grid:#ecebe5; --navy:#0f2a3d; --navy-soft:#1f425c; --amber:#b9842e;
+    --bg:#F4F6F8; --card:#ffffff; --ink:#1c2630; --ink-soft:#4a5a68; --ink-muted:#6b7884;
+    --line:#D9DEE4; --grid:#ecebe5; --navy:#0A192F; --navy-soft:#1f425c; --amber:#C5A065;
     --series-1:#2a78d6;
-    --user-bg:#0f2a3d; --agent-bg:#ffffff;
+    --user-bg:#0A192F; --agent-bg:#ffffff;
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; }
-  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
+  body{ background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
   html[data-lang="es"] .lang-en{ display:none; }
   html[data-lang="en"] .lang-es{ display:none; }
   .wrap{ max-width:900px; margin:0 auto; padding:24px 16px 40px; }
-  h1{ font-family:Georgia,"Times New Roman",serif; color:var(--navy); margin:0; font-size:1.6rem; line-height:1.25; }
+  h1{ font-family:"Playfair Display",Georgia,serif; color:var(--navy); margin:0; font-size:1.6rem; line-height:1.25; }
   .top{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:6px; }
   .back{ color:var(--navy); text-decoration:none; font-size:.92rem; }
   .langs button{ border:1px solid var(--line); background:var(--card); color:var(--ink); padding:5px 12px; border-radius:20px; cursor:pointer; font-size:.85rem; }
@@ -68,7 +70,7 @@
 
   <div class="chat">
     <div class="chat-head">
-      <div class="avatar">IA</div>
+      <div class="avatar"><span class="lang-es">IA</span><span class="lang-en">AI</span></div>
       <div><b><span class="lang-es">Analítica de producto</span><span class="lang-en">Product analytics</span></b>
         <small><span class="lang-es">Gemini Enterprise · Conversational Analytics de BigQuery</span><span class="lang-en">Gemini Enterprise · BigQuery Conversational Analytics</span></small></div>
     </div>
@@ -91,8 +93,8 @@
       id:"activos",
       q:{ es:"¿Cuántos usuarios activos tuvimos en octubre frente a septiembre?", en:"How many active users did we have in October versus September?" },
       pasos:{ es:"Resuelvo las fechas de octubre y septiembre y llamo a la función de volumen por mes.", en:"I resolve the October and September dates and call the monthly volume function." },
-      texto:{ es:["En **octubre** hubo **42 usuarios activos**, 7 más que en septiembre (35), un alza del 20 %.", "Es el cuarto mes seguido de crecimiento, salvo agosto."],
-              en:["In **October** there were **42 active users**, 7 more than in September (35), a 20% increase.", "It is the fourth month of growth, except for August."] },
+      texto:{ es:["En **octubre** hubo **42 usuarios activos**, 7 más que en septiembre (35), un alza del 20 %.", "Es el segundo mes seguido de crecimiento, después de la baja de agosto."],
+              en:["In **October** there were **42 active users**, 7 more than in September (35), a 20% increase.", "It is the second month of growth in a row, after the dip in August."] },
       viz:"barras",
       datos:{ etiquetas:{ es:["may","jun","jul","ago","sep","oct"], en:["May","Jun","Jul","Aug","Sep","Oct"] }, valores:[18,24,31,27,35,42] },
       como:{ es:"Usuario activo: tuvo una conversación de 5 o más mensajes después de su primer día. Fuente: función de volumen, granularidad mes.",
@@ -197,7 +199,7 @@
     // Escala secuencial de un solo tono: más retención, más oscuro.
     var pasos = ["#e6f0fb","#c3dbf5","#93bdeb","#5d98dd","#2a78d6"];
     function celda(v){
-      if(v === null) return { texto:"n/d", fondo:"transparent", color:"var(--ink-muted)" };
+      if(v === null) return { texto: lang === "en" ? "n/a" : "n/d", fondo:"transparent", color:"var(--ink-muted)" };
       var i = Math.min(4, Math.floor((v - 30) / 8));
       if(i < 0) i = 0;
       return { texto:pct(v), fondo:pasos[i], color:i >= 3 ? "#fff" : "var(--ink)" };

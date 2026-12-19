@@ -1,0 +1,5 @@
+/* Inter y Playfair Display (licencia SIL Open Font License), recortadas a caracteres latinos. */
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/Inter-400.woff") format("woff"); }
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/Inter-600.woff") format("woff"); }
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:700; font-display:swap; src:url("../fonts/Inter-700.woff") format("woff"); }
+@font-face{ font-family:"Playfair Display"; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/PlayfairDisplay-600.woff") format("woff"); }

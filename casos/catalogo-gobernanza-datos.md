@@ -12,7 +12,7 @@ tecnico:
 
 **Problema:** la empresa quería un data warehouse, pero ya no sabía qué tenía. Nadie podía decir cuántas tablas existían en BigQuery, de quién era cada informe ni qué área generaba cada costo. Los datos crudos, los oficiales y los de informes estaban mezclados.
 
-**Solución:** diseñé una política de gobierno de datos para BigQuery y un pipeline con Dataplex y Dataform que la vigila: tres capas según el tipo de dato, cuatro reglas para cada tabla y un monitoreo continuo del cumplimiento.
+**Solución:** diseñé una política de gobierno de datos y un control automático en Google Cloud que la vigila: tres capas según el tipo de dato, cuatro reglas para cada tabla y un monitoreo continuo del cumplimiento.
 
 ![Política de gobierno de datos](assets/img/diagramas/gobierno-datos-es.svg)
 
@@ -30,7 +30,7 @@ Hoy la política es el lineamiento del equipo de ingeniería para trabajar en Bi
 
 **Problem:** the company wanted a data warehouse, but it no longer knew what it had. No one could say how many tables existed in BigQuery, who owned each report, or which team generated each cost. Raw, official, and report data were all mixed together.
 
-**Solution:** I designed a data governance policy for BigQuery and a Dataplex and Dataform pipeline that monitors it: three layers by data type, four rules for every table, and continuous compliance monitoring.
+**Solution:** I designed a data governance policy and an automated check on Google Cloud that monitors it: three layers by data type, four rules for every table, and continuous compliance monitoring.
 
 ![Data governance policy](assets/img/diagramas/gobierno-datos-en.svg)
 

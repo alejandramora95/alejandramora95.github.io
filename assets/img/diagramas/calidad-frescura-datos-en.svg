@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 394" width="1220" height="394" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Data quality and freshness audit">
-<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f2a3d"/></marker></defs>
-<rect width="1220" height="394" fill="#fbfaf7"/>
-<rect x="16" y="246" width="1188" height="132" rx="14" fill="#f3f1ea" stroke="#dfdcd2"/>
-<rect x="118.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="120.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 394" width="1220" height="394" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Data quality and freshness audit">
+<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0A192F"/></marker></defs>
+<rect width="1220" height="394" fill="#F4F6F8"/>
+<rect x="16" y="246" width="1188" height="132" rx="14" fill="#E9EDF1" stroke="#D9DEE4"/>
+<rect x="118.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="120.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">1</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PHBhdGggZmlsbD0iI2VhNDUzNSIgZD0iTTgwLjYgNDAuM2guNGwtLjItLjJsMTQtMTR2LS4zYy0xMS44LTEwLjQtMjguMS0xNC00My4yLTkuNVMyNC45IDMyLjggMjAuNyA0OGMuMi0uMS41LS4yLjgtLjJjNS4yLTMuNCAxMS40LTUuNCAxNy45LTUuNGMyLjIgMCA0LjMuMiA2LjQuNmMuMS0uMS4yLS4xLjMtLjFjOS05LjkgMjQuMi0xMS4xIDM0LjYtMi42eiIvPjxwYXRoIGZpbGw9IiM1NTdlYmYiIGQ9Ik0xMDguMSA0Ny44Yy0yLjMtOC41LTcuMS0xNi4yLTEzLjgtMjIuMUw4MCAzOS45YzYgNC45IDkuNSAxMi4zIDkuMyAyMHYyLjVjMTYuOSAwIDE2LjkgMjUuMiAwIDI1LjJINjMuOXYyMGgtLjFsLjEuMmgyNS40YzE0LjYuMSAyNy41LTkuMyAzMS44LTIzLjFzLTEtMjguOC0xMy0zNi45Ii8+PHBhdGggZmlsbD0iIzM2YTg1MiIgZD0iTTM5IDEwNy45aDI2LjNWODcuN0gzOWMtMS45IDAtMy43LS40LTUuNC0xLjFsLTE1LjIgMTQuNnYuMmM2IDQuMyAxMy4yIDYuNiAyMC43IDYuNnoiLz48cGF0aCBmaWxsPSIjZjliYzE1IiBkPSJNNDAuMiA0MS45Yy0xNC45LjEtMjguMSA5LjMtMzIuOSAyMi44Yy00LjggMTMuNiAwIDI4LjUgMTEuOCAzNy4zbDE1LjYtMTQuOWMtOC42LTMuNy0xMC42LTE0LjUtNC0yMC44YzYuNi02LjQgMTcuOC00LjQgMjEuNyAzLjhMNjggNTUuMkM2MS40IDQ2LjkgNTEuMSA0MiA0MC4yIDQyLjF6Ii8+PC9zdmc+" x="191.0" y="62" width="30" height="30"/>
 <text x="206.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Write clock</text>
 <text x="206.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">When did the process</text>
 <text x="206.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">touch the table?</text>
-<path d="M296.0,121.0 L317.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="320.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="322.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">2</text>
+<path d="M296.0,121.0 L317.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="320.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="322.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">2</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzFmNDI1YyIvPjx0ZXh0IHg9IjE2IiB5PSIyMSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj57IH08L3RleHQ+PC9zdmc+" x="393.0" y="62" width="30" height="30"/>
 <text x="408.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Ingestion clock</text>
 <text x="408.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">When did the</text>
 <text x="408.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">last row arrive?</text>
-<path d="M498.0,121.0 L519.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="522.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="524.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">3</text>
+<path d="M498.0,121.0 L519.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="522.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="524.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">3</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2FlY2JmYSIgZD0iTTYuNzMgMTAuODN2Mi42M2E0LjkgNC45IDAgMCAwIDEuNzEgMS43NHYtNC4zN1oiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNOS44OSA4LjQxdjcuNTNBOCA4IDAgMCAwIDExIDE2YTggOCAwIDAgMCAxIDBWOC40MVoiLz48cGF0aCBmaWxsPSIjYWVjYmZhIiBkPSJNMTMuNjQgMTEuODZ2My4yOWE1IDUgMCAwIDAgMS43LTEuODJ2LTEuNDdaIi8+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0ibTE3Ljc0IDE2LjMybC0xLjQyIDEuNDJhLjQyLjQyIDAgMCAwIDAgLjZsMy41NCAzLjU0YS40Mi40MiAwIDAgMCAuNTkgMGwxLjQzLTEuNDNhLjQyLjQyIDAgMCAwIDAtLjU5bC0zLjU0LTMuNTRhLjQyLjQyIDAgMCAwLS42IDAiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNMTEgMmE5IDkgMCAxIDAgOSA5YTkgOSAwIDAgMC05LTltMCAxNS42OUE2LjY4IDYuNjggMCAxIDEgMTcuNjkgMTFBNi42OCA2LjY4IDAgMCAxIDExIDE3LjY5Ii8+PC9nPjwvc3ZnPg==" x="595.0" y="62" width="30" height="30"/>
 <text x="610.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Data clock</text>
 <text x="610.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Up to what date</text>
 <text x="610.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">does content go?</text>
-<path d="M700.0,121.0 L721.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="724.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
-<text x="726.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">4</text>
+<path d="M700.0,121.0 L721.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="724.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#C5A065" stroke-width="2"/>
+<text x="726.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">4</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzQyODVGNCIgZD0iTTE2IDIgMjggOXYxNGwtMTIgNy0xMi03Vjl6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE2IDlsNiAzLjV2N0wxNiAyM2wtNi0zLjV2LTd6Ii8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMi42IiBmaWxsPSIjNDI4NUY0Ii8+PC9zdmc+" x="797.0" y="62" width="30" height="30"/>
 <text x="812.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Comparison</text>
 <text x="812.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Against the table&#x27;s</text>
 <text x="812.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">own cadence</text>
-<path d="M902.0,121.0 L923.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
+<path d="M902.0,121.0 L923.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
 <rect x="926.0" y="46" width="176" height="70.0" rx="10" fill="#e8f1ec" stroke="#2f6b4f" stroke-width="1.2"/>
 <text x="1014.0" y="70" font-size="13" fill="#2f6b4f" font-weight="bold" text-anchor="middle">Healthy table</text>
 <text x="1014.0" y="89" font-size="11" fill="#1c2630" text-anchor="middle">The report has</text>
@@ -38,21 +38,21 @@
 <text x="1014.0" y="150.0" font-size="13" fill="#a63d32" font-weight="bold" text-anchor="middle">Frozen in green</text>
 <text x="1014.0" y="169.0" font-size="11" fill="#1c2630" text-anchor="middle">Critical finding</text>
 <text x="1014.0" y="185.0" font-size="11" fill="#1c2630" text-anchor="middle">for its owner</text>
-<text x="32" y="274" font-size="14" fill="#b9842e" font-weight="bold" text-anchor="start">What the audit checks, without writing or fixing anything</text>
-<rect x="32" y="288" width="151.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<text x="32" y="274" font-size="14" fill="#006D5B" font-weight="bold" text-anchor="start">What the audit checks, without writing or fixing anything</text>
+<rect x="32" y="288" width="151.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="107.69999999999999" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Real data freshness</text>
-<rect x="193.39999999999998" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="193.39999999999998" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="245.99999999999997" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Empty tables</text>
-<rect x="308.59999999999997" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="308.59999999999997" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="361.19999999999993" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Broken views</text>
-<rect x="423.79999999999995" y="288" width="118.39999999999999" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="423.79999999999995" y="288" width="118.39999999999999" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="482.99999999999994" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Duplicate keys</text>
-<rect x="552.1999999999999" y="288" width="131.6" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="552.1999999999999" y="288" width="131.6" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="617.9999999999999" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Empty key fields</text>
-<rect x="693.8" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="693.8" y="288" width="105.19999999999999" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="746.4" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Volume jumps</text>
-<rect x="809.0" y="288" width="250.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="809.0" y="288" width="250.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="934.2" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Same data with two values by table</text>
-<rect x="32" y="328" width="144.8" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="32" y="328" width="144.8" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="104.4" y="346.5" font-size="12" fill="#1c2630" text-anchor="middle">Report by severity</text>
 </svg>

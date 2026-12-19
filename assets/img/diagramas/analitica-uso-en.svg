@@ -1,58 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 394" width="1220" height="394" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Sales and product usage cross-check">
-<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f2a3d"/></marker></defs>
-<rect width="1220" height="394" fill="#fbfaf7"/>
-<rect x="16" y="246" width="1188" height="132" rx="14" fill="#f3f1ea" stroke="#dfdcd2"/>
-<rect x="17.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="19.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 394" width="1220" height="394" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Sales and product usage cross-check">
+<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0A192F"/></marker></defs>
+<rect width="1220" height="394" fill="#F4F6F8"/>
+<rect x="16" y="246" width="1188" height="132" rx="14" fill="#E9EDF1" stroke="#D9DEE4"/>
+<rect x="17.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="19.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">1</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI2IiByeD0iMyIgZmlsbD0iIzBmMmEzZCIvPjxyZWN0IHg9IjkiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI2VhZDliNyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjE5IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiBmaWxsPSIjZmZmIi8+PC9zdmc+" x="90.0" y="62" width="30" height="30"/>
 <text x="105.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Sale</text>
 <text x="105.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">The CRM records</text>
 <text x="105.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">what the customer bought</text>
-<path d="M195.0,121.0 L216.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="219.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="221.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">2</text>
+<path d="M195.0,121.0 L216.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="219.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="221.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">2</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzFmNDI1YyIgZD0iTTUgNWgyMmEzIDMgMCAwIDEgMyAzdjEyYTMgMyAwIDAgMS0zIDNIMTNsLTYgNXYtNUg1YTMgMyAwIDAgMS0zLTNWOGEzIDMgMCAwIDEgMy0zeiIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMTQiIHI9IjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE0IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjEiIGN5PSIxNCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" x="292.0" y="62" width="30" height="30"/>
 <text x="307.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Deployment</text>
 <text x="307.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">One owner</text>
 <text x="307.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">for each step</text>
-<path d="M397.0,121.0 L418.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="421.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
-<text x="423.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">3</text>
+<path d="M397.0,121.0 L418.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="421.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#C5A065" stroke-width="2"/>
+<text x="423.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">3</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzFmNDI1YyIvPjx0ZXh0IHg9IjE2IiB5PSIyMSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj57IH08L3RleHQ+PC9zdmc+" x="494.0" y="62" width="30" height="30"/>
 <text x="509.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">A single field</text>
 <text x="509.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">An ID that links</text>
 <text x="509.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">sale and deployment</text>
-<path d="M599.0,121.0 L620.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="623.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="625.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">4</text>
+<path d="M599.0,121.0 L620.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="623.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="625.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">4</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2FlY2JmYSIgZD0iTTYuNzMgMTAuODN2Mi42M2E0LjkgNC45IDAgMCAwIDEuNzEgMS43NHYtNC4zN1oiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNOS44OSA4LjQxdjcuNTNBOCA4IDAgMCAwIDExIDE2YTggOCAwIDAgMCAxIDBWOC40MVoiLz48cGF0aCBmaWxsPSIjYWVjYmZhIiBkPSJNMTMuNjQgMTEuODZ2My4yOWE1IDUgMCAwIDAgMS43LTEuODJ2LTEuNDdaIi8+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0ibTE3Ljc0IDE2LjMybC0xLjQyIDEuNDJhLjQyLjQyIDAgMCAwIDAgLjZsMy41NCAzLjU0YS40Mi40MiAwIDAgMCAuNTkgMGwxLjQzLTEuNDNhLjQyLjQyIDAgMCAwIDAtLjU5bC0zLjU0LTMuNTRhLjQyLjQyIDAgMCAwLS42IDAiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNMTEgMmE5IDkgMCAxIDAgOSA5YTkgOSAwIDAgMC05LTltMCAxNS42OUE2LjY4IDYuNjggMCAxIDEgMTcuNjkgMTFBNi42OCA2LjY4IDAgMCAxIDExIDE3LjY5Ii8+PC9nPjwvc3ZnPg==" x="696.0" y="62" width="30" height="30"/>
 <text x="711.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Product usage</text>
-<text x="711.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">One pipeline,</text>
+<text x="711.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">One single load,</text>
 <text x="711.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">data kept separate</text>
 <text x="711.0" y="170" font-size="11.5" fill="#4a5a68" text-anchor="middle">per customer</text>
-<path d="M801.0,121.0 L822.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="825.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="827.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">5</text>
+<path d="M801.0,121.0 L822.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="825.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#D9DEE4" stroke-width="1.2"/>
+<text x="827.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">5</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2FlY2JmYSIgZD0iTTYuNzMgMTAuODN2Mi42M2E0LjkgNC45IDAgMCAwIDEuNzEgMS43NHYtNC4zN1oiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNOS44OSA4LjQxdjcuNTNBOCA4IDAgMCAwIDExIDE2YTggOCAwIDAgMCAxIDBWOC40MVoiLz48cGF0aCBmaWxsPSIjYWVjYmZhIiBkPSJNMTMuNjQgMTEuODZ2My4yOWE1IDUgMCAwIDAgMS43LTEuODJ2LTEuNDdaIi8+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0ibTE3Ljc0IDE2LjMybC0xLjQyIDEuNDJhLjQyLjQyIDAgMCAwIDAgLjZsMy41NCAzLjU0YS40Mi40MiAwIDAgMCAuNTkgMGwxLjQzLTEuNDNhLjQyLjQyIDAgMCAwIDAtLjU5bC0zLjU0LTMuNTRhLjQyLjQyIDAgMCAwLS42IDAiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNMTEgMmE5IDkgMCAxIDAgOSA5YTkgOSAwIDAgMC05LTltMCAxNS42OUE2LjY4IDYuNjggMCAxIDEgMTcuNjkgMTFBNi42OCA2LjY4IDAgMCAxIDExIDE3LjY5Ii8+PC9nPjwvc3ZnPg==" x="898.0" y="62" width="30" height="30"/>
 <text x="913.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Cross-check in BigQuery</text>
 <text x="913.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Who uses what they</text>
 <text x="913.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">bought, and who does not</text>
-<path d="M1003.0,121.0 L1024.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="1027.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
-<text x="1029.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">6</text>
+<path d="M1003.0,121.0 L1024.0,121.0" fill="none" stroke="#0A192F" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="1027.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#C5A065" stroke-width="2"/>
+<text x="1029.0" y="34" font-size="13" fill="#006D5B" font-weight="bold" text-anchor="start">6</text>
 <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiM4ZTc1YjIiIGQ9Ik0xMS4wNCAxOS4zMlExMiAyMS41MSAxMiAyNHEwLTIuNDkuOTMtNC42OHEuOTYtMi4xOSAyLjU4LTMuODF0My44MS0yLjU1UTIxLjUxIDEyIDI0IDEycS0yLjQ5IDAtNC42OC0uOTNhMTIuMyAxMi4zIDAgMCAxLTMuODEtMi41OGExMi4zIDEyLjMgMCAwIDEtMi41OC0zLjgxUTEyIDIuNDkgMTIgMHEwIDIuNDktLjk2IDQuNjhxLS45MyAyLjE5LTIuNTUgMy44MWExMi4zIDEyLjMgMCAwIDEtMy44MSAyLjU4UTIuNDkgMTIgMCAxMnEyLjQ5IDAgNC42OC45NnEyLjE5LjkzIDMuODEgMi41NXQyLjU1IDMuODEiLz48L3N2Zz4=" x="1100.0" y="62" width="30" height="30"/>
 <text x="1115.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Gemini Enterprise</text>
 <text x="1115.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Conversational agent:</text>
 <text x="1115.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">every team asks</text>
 <text x="1115.0" y="170" font-size="11.5" fill="#4a5a68" text-anchor="middle">in plain language</text>
-<text x="32" y="274" font-size="14" fill="#b9842e" font-weight="bold" text-anchor="start">Decisions it enables</text>
-<rect x="32" y="288" width="349.4" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<text x="32" y="274" font-size="14" fill="#006D5B" font-weight="bold" text-anchor="start">Decisions it enables</text>
+<rect x="32" y="288" width="349.4" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="206.7" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Leadership: which sector and add-on are used most</text>
-<rect x="391.4" y="288" width="250.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="391.4" y="288" width="250.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="516.5999999999999" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Sales: usage as a renewal argument</text>
-<rect x="651.8" y="288" width="362.59999999999997" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="651.8" y="288" width="362.59999999999997" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="833.0999999999999" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Projects: which sold customers are not deployed yet</text>
-<rect x="32" y="328" width="210.79999999999998" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
+<rect x="32" y="328" width="210.79999999999998" height="28" rx="14" fill="#ffffff" stroke="#D9DEE4"/>
 <text x="137.39999999999998" y="346.5" font-size="12" fill="#1c2630" text-anchor="middle">Alert for inactive customers</text>
-<path d="M1115.0,244 L1115.0,204" fill="none" stroke="#b9842e" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#pt)"/>
+<path d="M1115.0,244 L1115.0,204" fill="none" stroke="#C5A065" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#pt)"/>
 </svg>

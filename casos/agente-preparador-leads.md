@@ -16,7 +16,7 @@ tecnico:
 
 **Qué hice:** el punto de partida no fue el agente. Fue el levantamiento del proceso manual vigente, con sus tiempos por paso y sus reglas de descarte, documentado antes de escribir una sola instrucción de IA.
 
-- Agente construido sobre Gemini Enterprise, con herramientas conectadas por protocolo MCP para búsqueda web, validación de servidor de correo, consulta a BigQuery y enriquecimiento de datos de contacto.
+- El agente vive en Gemini Enterprise. Busca en la web, valida el correo, consulta la base de la empresa y completa los datos de contacto.
 - El orden de los pasos del agente se reordenó respecto al proceso manual: primero los filtros más baratos de validar (correo, histórico), y el CRM antes que las listas restrictivas, para descartar temprano con el menor costo.
 - Ante un registro del CRM que no puede confirmar, el agente no aprueba ni descarta la empresa: la deja pendiente para revisión humana, que es el comportamiento que se buscaba.
 
@@ -36,7 +36,7 @@ Decisión en manos de una persona | Cada persona reunía los datos de varias fue
 
 **What I did:** the starting point was not the agent. It was mapping the existing manual process, with per-step timing and discard rules, documented before writing a single AI instruction.
 
-- Agent built on Gemini Enterprise, with tools connected via the MCP protocol for web search, mail server validation, BigQuery lookups, and contact data enrichment.
+- The agent lives in Gemini Enterprise. It searches the web, validates the email, checks the company database, and completes the contact data.
 - The agent's step order was rearranged versus the manual process: the cheapest filters to validate (email, history) go first, and the CRM check comes before restrictive-list screening, so discards happen early at the lowest cost.
 - When the agent cannot confirm a CRM record, it neither approves nor discards the company: it leaves it pending for human review, which is the intended behavior.
 
