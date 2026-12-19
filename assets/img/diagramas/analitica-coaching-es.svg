@@ -2,41 +2,49 @@
 <defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f2a3d"/></marker></defs>
 <rect width="1220" height="394" fill="#fbfaf7"/>
 <rect x="16" y="246" width="1188" height="132" rx="14" fill="#f3f1ea" stroke="#dfdcd2"/>
-<rect x="118.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="120.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">1</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI2IiByeD0iMyIgZmlsbD0iIzBmMmEzZCIvPjxyZWN0IHg9IjkiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI2VhZDliNyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjE5IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiBmaWxsPSIjZmZmIi8+PC9zdmc+" x="191.0" y="62" width="30" height="30"/>
-<text x="206.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Venta</text>
-<text x="206.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">El CRM registra</text>
-<text x="206.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">qué compró el cliente</text>
-<path d="M296.0,121.0 L317.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="320.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="322.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">2</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzFmNDI1YyIgZD0iTTUgNWgyMmEzIDMgMCAwIDEgMyAzdjEyYTMgMyAwIDAgMS0zIDNIMTNsLTYgNXYtNUg1YTMgMyAwIDAgMS0zLTNWOGEzIDMgMCAwIDEgMy0zeiIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMTQiIHI9IjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE0IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjEiIGN5PSIxNCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" x="393.0" y="62" width="30" height="30"/>
-<text x="408.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Despliegue</text>
-<text x="408.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Un responsable</text>
-<text x="408.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">por cada paso</text>
-<path d="M498.0,121.0 L519.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="522.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
-<text x="524.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">3</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzFmNDI1YyIvPjx0ZXh0IHg9IjE2IiB5PSIyMSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj57IH08L3RleHQ+PC9zdmc+" x="595.0" y="62" width="30" height="30"/>
-<text x="610.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Un solo dato</text>
-<text x="610.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Identificador que une</text>
-<text x="610.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">venta y despliegue</text>
-<path d="M700.0,121.0 L721.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="724.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
-<text x="726.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">4</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2FlY2JmYSIgZD0iTTYuNzMgMTAuODN2Mi42M2E0LjkgNC45IDAgMCAwIDEuNzEgMS43NHYtNC4zN1oiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNOS44OSA4LjQxdjcuNTNBOCA4IDAgMCAwIDExIDE2YTggOCAwIDAgMCAxIDBWOC40MVoiLz48cGF0aCBmaWxsPSIjYWVjYmZhIiBkPSJNMTMuNjQgMTEuODZ2My4yOWE1IDUgMCAwIDAgMS43LTEuODJ2LTEuNDdaIi8+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0ibTE3Ljc0IDE2LjMybC0xLjQyIDEuNDJhLjQyLjQyIDAgMCAwIDAgLjZsMy41NCAzLjU0YS40Mi40MiAwIDAgMCAuNTkgMGwxLjQzLTEuNDNhLjQyLjQyIDAgMCAwIDAtLjU5bC0zLjU0LTMuNTRhLjQyLjQyIDAgMCAwLS42IDAiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNMTEgMmE5IDkgMCAxIDAgOSA5YTkgOSAwIDAgMC05LTltMCAxNS42OUE2LjY4IDYuNjggMCAxIDEgMTcuNjkgMTFBNi42OCA2LjY4IDAgMCAxIDExIDE3LjY5Ii8+PC9nPjwvc3ZnPg==" x="797.0" y="62" width="30" height="30"/>
-<text x="812.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Uso del producto</text>
-<text x="812.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Un solo pipeline,</text>
-<text x="812.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">datos separados</text>
-<text x="812.0" y="170" font-size="11.5" fill="#4a5a68" text-anchor="middle">por cliente</text>
-<path d="M902.0,121.0 L923.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
-<rect x="926.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
-<text x="928.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">5</text>
-<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxLjA4ZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDIzOSI+PHBhdGggZmlsbD0iIzY2OWRmNiIgZD0iTTIyNC4wMjIgMTczLjE1OWgtOTIuOTU5Yy0yMi40OCAwLTM1LjA3IDE1LjczNi0zNS4wNyAzMi40ODVjMCAxNS40NTUgMTAuNjc5IDMyLjQ4NCAzNS4wNyAzMi40ODRoOTIuOTU5eiIvPjxlbGxpcHNlIGN4PSIyMjQuMDIyIiBjeT0iMjA1LjU4NyIgZmlsbD0iIzFhNzNlOCIgcng9IjMxLjk3OSIgcnk9IjMyLjQ4NSIvPjxwYXRoIGZpbGw9IiM2NjlkZjYiIGQ9Ik0xMjguMDI4IDg2LjU1MUgzNS4wN0MxMi41OSA4Ni41NTEgMCAxMDIuMjg4IDAgMTE5LjAzNmMwIDE1LjQ1NiAxMC42NzggMzIuNDg1IDM1LjA3IDMyLjQ4NWg5Mi45NTh6Ii8+PGVsbGlwc2UgY3g9IjEyOC4wMjgiIGN5PSIxMTkuMDM2IiBmaWxsPSIjMWE3M2U4IiByeD0iMzEuOTc5IiByeT0iMzIuNDg1Ii8+PHBhdGggZmlsbD0iIzY2OWRmNiIgZD0iTTIyNC4wMjIgMGgtOTIuOTU5Yy0yMi40OCAwLTM1LjA3IDE1LjczNy0zNS4wNyAzMi40ODVjMCAxNS40NTUgMTAuNjc5IDMyLjQ4NSAzNS4wNyAzMi40ODVoOTIuOTU5eiIvPjxlbGxpcHNlIGN4PSIyMjQuMDIyIiBjeT0iMzIuNDg1IiBmaWxsPSIjMWE3M2U4IiByeD0iMzEuOTc5IiByeT0iMzIuNDg1Ii8+PC9zdmc+" x="999.0" y="62" width="30" height="30"/>
-<text x="1014.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Cruce venta y uso</text>
-<text x="1014.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Quién usa lo que</text>
-<text x="1014.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">compró y quién no</text>
+<rect x="17.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
+<text x="19.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">1</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI2IiByeD0iMyIgZmlsbD0iIzBmMmEzZCIvPjxyZWN0IHg9IjkiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI2VhZDliNyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjE5IiB3aWR0aD0iMTQiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjkiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiBmaWxsPSIjZmZmIi8+PC9zdmc+" x="90.0" y="62" width="30" height="30"/>
+<text x="105.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Venta</text>
+<text x="105.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">El CRM registra</text>
+<text x="105.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">qué compró el cliente</text>
+<path d="M195.0,121.0 L216.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="219.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
+<text x="221.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">2</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzFmNDI1YyIgZD0iTTUgNWgyMmEzIDMgMCAwIDEgMyAzdjEyYTMgMyAwIDAgMS0zIDNIMTNsLTYgNXYtNUg1YTMgMyAwIDAgMS0zLTNWOGEzIDMgMCAwIDEgMy0zeiIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMTQiIHI9IjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE0IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjEiIGN5PSIxNCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" x="292.0" y="62" width="30" height="30"/>
+<text x="307.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Despliegue</text>
+<text x="307.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Un responsable</text>
+<text x="307.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">por cada paso</text>
+<path d="M397.0,121.0 L418.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="421.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
+<text x="423.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">3</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzFmNDI1YyIvPjx0ZXh0IHg9IjE2IiB5PSIyMSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj57IH08L3RleHQ+PC9zdmc+" x="494.0" y="62" width="30" height="30"/>
+<text x="509.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Un solo dato</text>
+<text x="509.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Identificador que une</text>
+<text x="509.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">venta y despliegue</text>
+<path d="M599.0,121.0 L620.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="623.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
+<text x="625.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">4</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2FlY2JmYSIgZD0iTTYuNzMgMTAuODN2Mi42M2E0LjkgNC45IDAgMCAwIDEuNzEgMS43NHYtNC4zN1oiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNOS44OSA4LjQxdjcuNTNBOCA4IDAgMCAwIDExIDE2YTggOCAwIDAgMCAxIDBWOC40MVoiLz48cGF0aCBmaWxsPSIjYWVjYmZhIiBkPSJNMTMuNjQgMTEuODZ2My4yOWE1IDUgMCAwIDAgMS43LTEuODJ2LTEuNDdaIi8+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0ibTE3Ljc0IDE2LjMybC0xLjQyIDEuNDJhLjQyLjQyIDAgMCAwIDAgLjZsMy41NCAzLjU0YS40Mi40MiAwIDAgMCAuNTkgMGwxLjQzLTEuNDNhLjQyLjQyIDAgMCAwIDAtLjU5bC0zLjU0LTMuNTRhLjQyLjQyIDAgMCAwLS42IDAiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNMTEgMmE5IDkgMCAxIDAgOSA5YTkgOSAwIDAgMC05LTltMCAxNS42OUE2LjY4IDYuNjggMCAxIDEgMTcuNjkgMTFBNi42OCA2LjY4IDAgMCAxIDExIDE3LjY5Ii8+PC9nPjwvc3ZnPg==" x="696.0" y="62" width="30" height="30"/>
+<text x="711.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Uso del producto</text>
+<text x="711.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Un solo pipeline,</text>
+<text x="711.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">datos separados</text>
+<text x="711.0" y="170" font-size="11.5" fill="#4a5a68" text-anchor="middle">por cliente</text>
+<path d="M801.0,121.0 L822.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="825.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.2"/>
+<text x="827.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">5</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZmlsbD0iI2FlY2JmYSIgZD0iTTYuNzMgMTAuODN2Mi42M2E0LjkgNC45IDAgMCAwIDEuNzEgMS43NHYtNC4zN1oiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNOS44OSA4LjQxdjcuNTNBOCA4IDAgMCAwIDExIDE2YTggOCAwIDAgMCAxIDBWOC40MVoiLz48cGF0aCBmaWxsPSIjYWVjYmZhIiBkPSJNMTMuNjQgMTEuODZ2My4yOWE1IDUgMCAwIDAgMS43LTEuODJ2LTEuNDdaIi8+PHBhdGggZmlsbD0iIzQyODVmNCIgZD0ibTE3Ljc0IDE2LjMybC0xLjQyIDEuNDJhLjQyLjQyIDAgMCAwIDAgLjZsMy41NCAzLjU0YS40Mi40MiAwIDAgMCAuNTkgMGwxLjQzLTEuNDNhLjQyLjQyIDAgMCAwIDAtLjU5bC0zLjU0LTMuNTRhLjQyLjQyIDAgMCAwLS42IDAiLz48cGF0aCBmaWxsPSIjNjY5ZGY2IiBkPSJNMTEgMmE5IDkgMCAxIDAgOSA5YTkgOSAwIDAgMC05LTltMCAxNS42OUE2LjY4IDYuNjggMCAxIDEgMTcuNjkgMTFBNi42OCA2LjY4IDAgMCAxIDExIDE3LjY5Ii8+PC9nPjwvc3ZnPg==" x="898.0" y="62" width="30" height="30"/>
+<text x="913.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Cruce en BigQuery</text>
+<text x="913.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Quién usa lo que</text>
+<text x="913.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">compró y quién no</text>
+<path d="M1003.0,121.0 L1024.0,121.0" fill="none" stroke="#0f2a3d" stroke-width="1.6" marker-end="url(#pt)"/>
+<rect x="1027.0" y="46" width="176" height="150" rx="12" fill="#ffffff" stroke="#b9842e" stroke-width="2"/>
+<text x="1029.0" y="34" font-size="13" fill="#b9842e" font-weight="bold" text-anchor="start">6</text>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiM4ZTc1YjIiIGQ9Ik0xMS4wNCAxOS4zMlExMiAyMS41MSAxMiAyNHEwLTIuNDkuOTMtNC42OHEuOTYtMi4xOSAyLjU4LTMuODF0My44MS0yLjU1UTIxLjUxIDEyIDI0IDEycS0yLjQ5IDAtNC42OC0uOTNhMTIuMyAxMi4zIDAgMCAxLTMuODEtMi41OGExMi4zIDEyLjMgMCAwIDEtMi41OC0zLjgxUTEyIDIuNDkgMTIgMHEwIDIuNDktLjk2IDQuNjhxLS45MyAyLjE5LTIuNTUgMy44MWExMi4zIDEyLjMgMCAwIDEtMy44MSAyLjU4UTIuNDkgMTIgMCAxMnEyLjQ5IDAgNC42OC45NnEyLjE5LjkzIDMuODEgMi41NXQyLjU1IDMuODEiLz48L3N2Zz4=" x="1100.0" y="62" width="30" height="30"/>
+<text x="1115.0" y="116" font-size="13.5" fill="#1c2630" font-weight="bold" text-anchor="middle">Gemini Enterprise</text>
+<text x="1115.0" y="136" font-size="11.5" fill="#4a5a68" text-anchor="middle">Agente conversacional:</text>
+<text x="1115.0" y="153" font-size="11.5" fill="#4a5a68" text-anchor="middle">cada área pregunta</text>
+<text x="1115.0" y="170" font-size="11.5" fill="#4a5a68" text-anchor="middle">en lenguaje natural</text>
 <text x="32" y="274" font-size="14" fill="#b9842e" font-weight="bold" text-anchor="start">Decisiones que habilita</text>
 <rect x="32" y="288" width="329.59999999999997" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
 <text x="196.79999999999998" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Dirección: qué sector y qué add-on se usan más</text>
@@ -46,4 +54,5 @@
 <text x="879.3" y="306.5" font-size="12" fill="#1c2630" text-anchor="middle">Proyectos: qué clientes vendidos faltan por desplegar</text>
 <rect x="32" y="328" width="237.2" height="28" rx="14" fill="#ffffff" stroke="#dfdcd2"/>
 <text x="150.6" y="346.5" font-size="12" fill="#1c2630" text-anchor="middle">Alerta de clientes sin actividad</text>
+<path d="M1115.0,244 L1115.0,204" fill="none" stroke="#b9842e" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#pt)"/>
 </svg>
