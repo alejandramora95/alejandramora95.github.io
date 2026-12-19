@@ -1,6 +1,6 @@
 ---
-titulo_es: Agente conversacional de rentabilidad
-titulo_en: Profitability conversational agent
+titulo_es: "Agente de rentabilidad: el margen de cada cliente, en la misma reunión"
+titulo_en: "Profitability agent: every customer's margin, in the same meeting"
 servicio: Analítica e IA
 area: Finanzas, Comercial
 fecha: 2026-09
@@ -10,44 +10,32 @@ tecnico:
 
 ## ES
 
-**Problema:** finanzas y comercial necesitaban preguntar, en lenguaje natural, cuánto margen deja cada cliente, cada ejecutivo o cada área, sin cruzar a mano el CRM, la consola de facturación y la tabla de rentabilidad cada vez.
+**Problema:** dirección y comercial querían saber cuánto margen deja cada cliente, cada ejecutivo o cada área. Cada pregunta terminaba en un Excel que tardaba días, porque había que cruzar a mano el CRM, la facturación y la tabla de rentabilidad. Y una respuesta de IA no servía si no se podía confiar en la cifra.
 
-```mermaid
-flowchart LR
-  gold[("Vistas de<br/>rentabilidad")] --> agente{{"Agente<br/>conversacional"}}
-  agente -->|"toda cifra sale<br/>de una consulta"| respuesta["Respuesta con cifra,<br/>corte y fórmula"]
-  agente -. "antes: resumen con<br/>aritmética mental" .-> error["Resumen incorrecto<br/>(detectado y corregido)"]
+**Solución:** construí un agente de IA en Gemini Enterprise que lee las vistas oficiales de rentabilidad en BigQuery, calculadas cada día con Dataform. Antes de abrirlo a negocio, audité cada respuesta contra el dato real, fila por fila. Así encontré que el dato estaba bien y el error estaba en el resumen: el agente redactaba cifras de memoria. Desde entonces, el conocimiento del agente son sus reglas: cada cifra sale de una consulta, nunca promedia porcentajes entre periodos y une las tablas por identificador, no por nombre.
+
+![Arquitectura del agente de rentabilidad](assets/img/diagramas/agente-rentabilidad-es.svg)
+
+**Resultado:** dirección pregunta en lenguaje natural y decide en la misma reunión, con números verificables.
+
+```resultados
+Margen al instante | Cada pregunta de margen esperaba días por un Excel | Dirección pregunta por cliente, ejecutivo o área en lenguaje natural | Decide en la misma reunión, sin pedir otro informe
+Cifras verificables | Un resumen podía mezclar datos correctos con cifras calculadas de memoria | Cada cifra sale de una consulta a la base oficial, con su corte y su fórmula | Nadie discute de dónde salió el número
+Errores antes de llegar a negocio | Las fallas se descubrían cuando alguien ya había usado la cifra | Todas las fallas de la validación tenían una sola causa, corregida como regla permanente | La IA responde con verdad desde el primer uso
 ```
-
-**Qué hice:** antes de abrir el agente a negocio audité cada respuesta contra el dato real, fila por fila. Eso cambió el diagnóstico: el problema no era el dato, era que el agente redactaba el resumen de memoria en lugar de consultarlo.
-
-- Agente de analítica conversacional de Gemini sobre las vistas gold de rentabilidad, con reglas explícitas en las instrucciones del sistema para no promediar porcentajes entre periodos ni unir tablas por nombre de texto.
-- Se encontró un fallo en la comparación exacta de texto sobre nombres de persona: tres nombres tenían un espacio en blanco final invisible que los hacía desaparecer de cualquier filtro exacto. La regla nueva obliga a comparar en mayúsculas y sin espacios.
-
-**Resultado:**
-
-- En la validación contra datos reales, de cuatro fallas reportadas por la persona usuaria, las cuatro compartían la misma causa raíz: el agente construía el texto narrativo con aritmética mental en lugar de leerlo de una consulta.
-- En el caso más revelador, las filas de detalle de la consulta eran correctas en su totalidad. El error estaba solo en el resumen ejecutivo escrito encima de esos datos correctos, lo que hacía que la respuesta pareciera confiable por la razón equivocada.
-- La corrección se formalizó como regla permanente: toda cifra debe existir como una celda devuelta por una consulta de esa misma conversación. La instrucción del sistema se reescribió como un esquema estructurado en lugar de prosa libre.
 
 ## EN
 
-**Problem:** finance and sales needed to ask, in plain language, how much margin each client, executive, or area was generating, without manually cross-referencing the CRM, the billing console, and the profitability table every single time.
+**Problem:** leadership and sales wanted to know how much margin each customer, each executive, or each team brings in. Every question ended in a spreadsheet that took days, because the CRM, billing, and the profitability table had to be cross-checked by hand. And an AI answer was useless if the figure could not be trusted.
 
-```mermaid
-flowchart LR
-  gold[("Profitability<br/>views")] --> agente{{"Conversational<br/>agent"}}
-  agente -->|"every figure comes<br/>from a query"| respuesta["Answer with figure,<br/>cutoff date and formula"]
-  agente -. "before: summary written<br/>from mental math" .-> error["Incorrect summary<br/>(found and fixed)"]
+**Solution:** I built an AI agent in Gemini Enterprise that reads the official profitability views in BigQuery, computed every day with Dataform. Before opening it to the business, I audited every answer against the real data, row by row. That showed the data was right and the error was in the summary: the agent wrote figures from memory. Since then, the agent's knowledge is its rules: every figure comes from a query, it never averages percentages across periods, and it joins tables by ID, not by name.
+
+![Profitability agent architecture](assets/img/diagramas/agente-rentabilidad-en.svg)
+
+**Result:** leadership asks in plain language and decides in the same meeting, with verifiable numbers.
+
+```resultados
+Margin on demand | Every margin question waited days for a spreadsheet | Leadership asks by customer, executive, or team in plain language | It decides in the same meeting, without asking for another report
+Verifiable figures | A summary could mix correct data with figures computed from memory | Every figure comes from a query to the official base, with its cutoff and formula | Nobody argues about where the number came from
+Errors caught before the business sees them | Failures surfaced after someone had already used the figure | All failures found in validation had a single cause, fixed as a permanent rule | AI answers truthfully from the first use
 ```
-
-**What I did:** before opening the agent to the business, I audited every answer against the real data, row by row. That changed the diagnosis: the problem was not the data, it was that the agent was writing the summary from memory instead of querying it.
-
-- Gemini conversational analytics agent over the profitability gold views, with explicit system-instruction rules against averaging percentages across periods or joining tables by free-text name matching.
-- A bug was found in exact-text matching on person names: three names had an invisible trailing space that made them disappear from any exact filter. The new rule forces uppercase, trimmed comparison instead.
-
-**Result:**
-
-- In the validation against real data, of four failures reported by the end user, all four shared the same root cause: the agent built the narrative text through mental arithmetic instead of reading it from a query.
-- In the most telling case, the detail rows of the query were entirely correct. The error was only in the executive summary written on top of that correct data, which made the answer look trustworthy for the wrong reason.
-- The fix was formalized as a permanent rule: every figure must exist as a cell returned by a query within that same conversation. The system instruction was rewritten as a structured schema instead of free prose.

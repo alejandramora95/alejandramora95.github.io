@@ -1,8 +1,8 @@
 ---
-titulo_es: Analítica de coaching
-titulo_en: Coaching analytics
+titulo_es: "Analítica de uso: saber qué clientes usan lo que compraron"
+titulo_en: "Usage analytics: knowing which customers use what they bought"
 servicio: Arquitectura de datos, Analítica e IA
-area: Operaciones
+area: Operaciones, Comercial
 fecha: 2026-09
 demo:
 tecnico:
@@ -10,52 +10,32 @@ tecnico:
 
 ## ES
 
-**Problema:** un producto de coaching con IA, desplegado cliente por cliente, necesitaba analítica de uso confiable y de bajo mantenimiento. El pedido inicial era "arreglar una métrica"; el diagnóstico encontró un problema de arquitectura más grande debajo.
+**Problema:** la empresa vendía un producto de coaching con IA, desplegado cliente por cliente, y no podía saber qué clientes usaban lo que compraron. La venta y el uso vivían en sistemas separados. El CRM daba por desplegados a clientes que nunca usaron el producto. Y cada cliente nuevo agregaba sus propias tablas y cargas, así que mantener la analítica costaba más con cada venta.
 
-```mermaid
-flowchart TD
-  cliente1["Cliente 1:<br/>tabla propia"] --> costo["El costo de mantenimiento<br/>crece de forma lineal"]
-  cliente2["Cliente 2:<br/>tabla propia"] --> costo
-  clienteN["Cliente N:<br/>tabla propia"] --> costo
-  costo --> diagnostico["Diagnóstico: problema de<br/>objetos, no de volumen de datos"]
-  diagnostico --> propuesta["Propuesta: una sola tabla<br/>particionada y clusterizada"]
+**Solución:** el pedido inicial era arreglar una métrica, pero el diagnóstico mostró dos problemas de proceso. Primero, acordé con las áreas un flujo desde la venta hasta el despliegue, con un responsable por paso y un solo dato obligatorio que une la venta con el uso. Segundo, propuse un solo pipeline con los datos separados por cliente, siguiendo la guía de Google para productos con varios clientes. Los indicadores que se cruzan son el cliente vendido, el cliente desplegado y el cliente con uso real.
+
+![Cruce de venta y uso del producto](assets/img/diagramas/analitica-coaching-es.svg)
+
+**Resultado:** cada área sabe qué clientes usan el producto y qué hacer con los que no.
+
+```resultados
+Uso real a la vista | El CRM daba por desplegados a clientes sin uso: solo cerca de uno de cada tres lo usaba | Venta y uso se cruzan con un solo dato obligatorio | Dirección sabe qué sector y qué add-on se usan más, y dónde vender
+Renovaciones con argumentos | Clientes con meses sin actividad seguían marcados como activos | Cada cliente sin uso queda visible, con su responsable | Comercial llega a la renovación con datos de uso y actúa antes de perder al cliente
+Crecer sin multiplicar el mantenimiento | Cada cliente nuevo sumaba tablas y cargas propias | Propuesta de un solo pipeline, con los datos separados por cliente | El costo de mantener la analítica deja de crecer con cada venta
 ```
-
-**Qué hice:** ordené el diagnóstico con una pregunta: ¿el problema era de volumen de datos o de volumen de objetos técnicos? Con esa distinción, una tabla con pocas filas podía seguir siendo, al mismo tiempo, un sistema caro de mantener.
-
-- Cada cliente nuevo agregaba, por diseño, una tabla de hechos propia más varias tablas de agregación y varias cargas programadas: el costo de mantenimiento crecía de forma lineal con cada cliente, no con el volumen de datos.
-- Se identificó el origen exacto de un campo de actividad que nunca se actualizaba: el proceso de carga solo insertaba el valor inicial y no existía ninguna instrucción que lo corrigiera después, en el código de la carga ni en ningún otro proceso.
-
-**Resultado:**
-
-- Con 8 clientes activos, el sistema ya sostenía 38 tablas y 44 configuraciones de carga programada; la tabla más grande tenía 8.172 filas. El diagnóstico concluyó que no era un problema de volumen de datos, sino de volumen de objetos técnicos.
-- Un cliente llevaba 106 días sin generar un solo dato y seguía marcado como activo en el sistema, porque el campo de actividad se escribía una sola vez, al principio, y nada volvía a tocarlo nunca.
-- De 19 suscripciones activas revisadas, ninguna figuraba con el estado final de "activa": 12 estaban en un estado intermedio de notificación (7 por confirmar si ya habían pasado a producción, 5 con el contrato ya vencido) y las otras 7 tenían el contrato vencido, con o sin una renovación posterior.
-- De las cuentas con una suscripción vigente de ese producto, poco más de dos tercios no tenían ninguna actividad detectable en las tablas de uso, ni en su propia tabla de cliente ni en el agente de soporte compartido.
-- El agente de soporte compartido registraba conversaciones de más de 60 dominios de correo distintos, y la mayoría de esos dominios no tenía ninguna suscripción asociada en el CRM: el modelo real de uso no coincidía con el modelo de venta por cliente.
 
 ## EN
 
-**Problem:** an AI coaching product, deployed client by client, needed reliable, low-maintenance usage analytics. The original request was to "fix one metric"; the diagnosis found a bigger architecture problem underneath.
+**Problem:** the company sold an AI coaching product, deployed customer by customer, and could not tell which customers used what they bought. Sales and usage lived in separate systems. The CRM marked as deployed customers who never used the product. And every new customer added its own tables and loads, so maintaining analytics cost more with every sale.
 
-```mermaid
-flowchart TD
-  cliente1["Client 1:<br/>own table"] --> costo["Maintenance cost<br/>grows linearly"]
-  cliente2["Client 2:<br/>own table"] --> costo
-  clienteN["Client N:<br/>own table"] --> costo
-  costo --> diagnostico["Diagnosis: an object-count<br/>problem, not a data-volume one"]
-  diagnostico --> propuesta["Proposal: one single<br/>partitioned, clustered table"]
+**Solution:** the initial request was to fix a metric, but the diagnosis showed two process problems. First, I agreed with the teams on a flow from sale to deployment, with one owner per step and a single required field that links the sale to usage. Second, I proposed a single pipeline with data kept separate per customer, following Google's guidance for multi-customer products. The indicators cross-checked are customer sold, customer deployed, and customer with real usage.
+
+![Sales and product usage cross-check](assets/img/diagramas/analitica-coaching-en.svg)
+
+**Result:** every team knows which customers use the product and what to do about those who do not.
+
+```resultados
+Real usage in sight | The CRM marked customers with no usage as deployed: only about one in three used it | Sales and usage are linked by a single required field | Leadership knows which sector and add-on are used most, and where to sell
+Renewals with evidence | Customers with months of inactivity were still marked as active | Every customer without usage is visible, with its owner | Sales arrives at renewal with usage data and acts before losing the customer
+Growing without multiplying maintenance | Every new customer added its own tables and loads | Proposal for a single pipeline, with data kept separate per customer | The cost of maintaining analytics stops growing with every sale
 ```
-
-**What I did:** I organized the diagnosis around one question: was the problem data volume or technical object volume? With that distinction, a table with very few rows could still, at the same time, be an expensive system to maintain.
-
-- Each new client added, by design, its own fact table plus several aggregation tables and several scheduled loads: maintenance cost grew linearly with each client, not with data volume.
-- The exact root cause of a status field that never updated was traced: the load process only ever inserted the initial value, and no instruction anywhere, in the load code or in any other process, ever corrected it afterward.
-
-**Result:**
-
-- With 8 active clients, the system already carried 38 tables and 44 scheduled-load configurations; the largest table had 8,172 rows. The diagnosis concluded this was not a data-volume problem but a technical-object-volume one.
-- One client had gone 106 days without generating a single data point and was still marked active in the system, because the activity flag was written once, at the start, and nothing ever touched it again.
-- Of 19 active subscriptions reviewed, none showed the final "active" status: 12 were in an intermediate notified state (7 pending confirmation of go-live, 5 with the contract already expired) and the other 7 had an expired contract, with or without a later renewal.
-- Of the accounts with an active subscription to that product, a bit more than two thirds had no detectable activity anywhere in the usage tables, neither in their own client table nor in the shared support agent.
-- The shared support agent logged conversations from more than 60 distinct email domains, and most of those domains had no associated subscription in the CRM at all: the real usage pattern did not match the per-client sales model.

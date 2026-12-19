@@ -1,6 +1,6 @@
 ---
-titulo_es: Auditoría de calidad y frescura de datos
-titulo_en: Data quality and freshness audit
+titulo_es: "Calidad de datos: saber si el informe de hoy trae datos de hoy"
+titulo_en: "Data quality: knowing whether today's report has today's data"
 servicio: Gobierno de datos
 area: 
 fecha: 2026-09
@@ -10,46 +10,32 @@ tecnico:
 
 ## ES
 
-**Problema:** un pipeline que corre todos los días sin error no significa que esté trayendo datos nuevos. La fuente de origen puede llevar semanas congelada mientras la tabla sigue reescribiéndose a diario con lo mismo de siempre, y nadie se da cuenta porque el monitoreo normal solo mira si el proceso corrió.
+**Problema:** un informe que se actualiza todos los días sin error no garantiza que traiga datos nuevos. La fuente puede llevar semanas congelada mientras el informe sigue en verde, y la dirección decide con cifras viejas sin saberlo. Además, el mismo dato podía tener dos valores según la tabla que se leyera.
 
-```mermaid
-flowchart TD
-  escritura["Reloj de escritura<br/>(¿cuándo tocó el pipeline la tabla?)"] --> compara{"¿El reloj del dato<br/>coincide con el de escritura?"}
-  ingesta["Reloj de ingesta<br/>(¿cuándo entró la última fila?)"] --> compara
-  dato["Reloj del dato<br/>(¿hasta qué fecha llega el contenido?)"] --> compara
-  compara -->|"sí"| sana["Tabla sana"]
-  compara -->|"no"| congelada["Congelada en verde:<br/>hallazgo crítico"]
+**Solución:** diseñé una auditoría de calidad de datos para BigQuery que solo lee: nunca escribe ni corrige. La pregunta no es "¿corrió el proceso?", sino "¿cuál de los tres relojes de esta tabla miente?": cuándo se escribió la tabla, cuándo entró la última fila y hasta qué fecha llega el contenido. Cada tabla se mide contra su propia cadencia, diaria, semanal o mensual, para que la alerta no sea una falsa alarma. El resultado es un informe por severidad para el dueño de cada dato.
+
+![Auditoría de calidad y frescura de datos](assets/img/diagramas/calidad-frescura-datos-es.svg)
+
+**Resultado:** cada área sabe si sus informes traen datos al día y qué tabla corregir primero.
+
+```resultados
+Informes que no engañan | Una tabla corrió en verde casi tres semanas con su origen congelado | La auditoría compara la fecha del dato con la fecha de escritura | La dirección sabe si decide con datos de hoy o de hace dos meses
+Un solo dueño por cuenta | El responsable de una cuenta cambiaba según la tabla, en cerca de una de cada cuatro suscripciones activas | Cada diferencia queda marcada con su tabla de origen | Asignaciones y comisiones sin discusión sobre quién atiende a quién
+Alertas que se atienden | Un umbral igual para todas las tablas llenaba el informe de falsas alarmas | Cada tabla se mide contra su propia cadencia | El equipo corrige solo lo que importa, por orden de severidad
 ```
-
-**Qué hice:** la pregunta que planteé no fue "¿corrió el pipeline?", sino "¿cuál de los tres relojes de esta tabla envejece y cuál miente?". Esa distinción es la metodología completa.
-
-- Metodología de auditoría de solo lectura (nunca escribe ni corrige) sobre metadata de BigQuery sin costo, escalada a consultas de integridad solo sobre las tablas que ya pasaron el filtro de frescura.
-- El umbral de alerta de cada tabla se deriva de su propia cadencia observada (diaria, semanal, mensual), nunca de un número redondo fijo, porque un umbral genérico produce falsos positivos que hacen que el informe no se vuelva a leer.
-
-**Resultado:**
-
-- Una tabla corrió en verde todos los días durante 19 días seguidos mientras su origen estaba congelado. La metadata decía que se había escrito esa misma mañana, pero el contenido real tenía casi dos meses de antigüedad.
-- El campo que define a quién pertenece cada cuenta discrepaba, según de qué tabla se leyera, en 61 de 226 suscripciones activas medidas.
 
 ## EN
 
-**Problem:** a pipeline that runs every day without errors does not mean it is bringing in new data. The upstream source can be frozen for weeks while the table keeps rewriting the same content daily, and no one notices because normal monitoring only checks whether the process ran.
+**Problem:** a report that updates every day without errors does not guarantee new data. The source can be frozen for weeks while the report stays green, and leadership decides on old figures without knowing it. On top of that, the same data point could have two values depending on which table was read.
 
-```mermaid
-flowchart TD
-  escritura["Write clock<br/>(when did the pipeline touch the table?)"] --> compara{"Does the data clock<br/>match the write clock?"}
-  ingesta["Ingestion clock<br/>(when did the last row arrive?)"] --> compara
-  dato["Data clock<br/>(how far does the content actually reach?)"] --> compara
-  compara -->|"yes"| sana["Healthy table"]
-  compara -->|"no"| congelada["Frozen in green:<br/>critical finding"]
+**Solution:** I designed a read-only data quality audit for BigQuery: it never writes or fixes anything. The question is not "did the process run?" but "which of this table's three clocks is lying?": when the table was written, when the last row arrived, and up to what date the content goes. Each table is measured against its own cadence, daily, weekly, or monthly, so an alert is not a false alarm. The output is a report by severity for each data owner.
+
+![Data quality and freshness audit](assets/img/diagramas/calidad-frescura-datos-en.svg)
+
+**Result:** every team knows whether its reports have current data and which table to fix first.
+
+```resultados
+Reports that do not mislead | A table ran green for almost three weeks while its source was frozen | The audit compares the data date with the write date | Leadership knows whether it decides on today's data or data two months old
+One owner per account | An account's owner changed by table in about one in four active subscriptions | Every difference is flagged with its source table | Assignments and commissions without arguing over who serves whom
+Alerts people act on | One threshold for every table filled the report with false alarms | Each table is measured against its own cadence | The team fixes only what matters, in order of severity
 ```
-
-**What I did:** the question I asked was not "did the pipeline run?" but "which of this table's three clocks is actually aging, and which one is lying?" That distinction is the entire methodology.
-
-- Read-only audit methodology (never writes or fixes anything) over zero-cost BigQuery metadata, escalating to integrity queries only on tables that already passed the freshness filter.
-- Each table's alert threshold is derived from its own observed cadence (daily, weekly, monthly), never from a fixed round number, because a generic threshold produces false positives that make the report stop being trusted.
-
-**Result:**
-
-- A table ran green every single day for 19 days straight while its source was frozen. The metadata said it had been written that very morning, but the real content was nearly two months old.
-- The field that defines account ownership disagreed, depending on which table was read, in 61 of 226 active subscriptions measured.
