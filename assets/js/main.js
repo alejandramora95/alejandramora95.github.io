@@ -3,14 +3,17 @@
 mermaid.initialize({ startOnLoad: false, theme: "neutral" });
 
 function renderDiagrams(lang){
+  var nodos = [];
   document.querySelectorAll(".diagram-box").forEach(function(box){
     var src = box.querySelector(".mmd-" + lang);
     var target = box.querySelector(".mermaid");
     if(!src || !target) return;
     target.removeAttribute("data-processed");
     target.innerHTML = src.textContent;
+    nodos.push(target);
   });
-  mermaid.run({ querySelector: ".mermaid" });
+  // Solo los diagramas del idioma activo; los contenedores vacíos del otro idioma daban error.
+  if(nodos.length) mermaid.run({ nodes: nodos });
 }
 
 function setLang(lang){
