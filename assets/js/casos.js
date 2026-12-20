@@ -12,7 +12,7 @@
   if(!contenedor || !window.fetch) return;
 
   // Los botones van por área del negocio; el servicio sale como etiqueta en la tarjeta.
-  var AREAS = ["Finanzas", "Ventas", "Desarrollo de producto", "Base central de datos", "Informes automáticos", "Gobernanza de datos"];
+  var AREAS = ["Finanzas", "Ventas", "Marketing", "Desarrollo de producto", "Base central de datos", "Informes automáticos", "Gobernanza de datos"];
   var EN = {
     "Arquitectura de datos": "Data architecture",
     "Gobernanza de datos": "Data governance",
