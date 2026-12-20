@@ -2,7 +2,8 @@
   Carga automática de casos.
   Lee casos/casos.json (lista de archivos .md dentro de casos/), descarga cada caso,
   lee su encabezado (front matter) y sus secciones ## ES y ## EN, y arma las tarjetas
-  con botones por área del negocio y etiqueta de servicio dentro de #casos-dinamicos.
+  con botones por área o tema y etiqueta de servicio dentro de #casos-dinamicos.
+  Cada tarjeta muestra el resumen; el botón "Ver el caso" abre el detalle.
   Si la lista está vacía o no carga, el contenedor queda oculto y la página no cambia.
   Necesita servidor (GitHub Pages o python -m http.server): con doble clic fetch no funciona.
 */
@@ -11,15 +12,16 @@
   if(!contenedor || !window.fetch) return;
 
   // Los botones van por área del negocio; el servicio sale como etiqueta en la tarjeta.
-  var AREAS = ["Finanzas", "Ventas", "Desarrollo de producto", "Datos y tecnología"];
+  var AREAS = ["Finanzas", "Ventas", "Desarrollo de producto", "Base central de datos", "Informes automáticos", "Gobernanza de datos"];
   var EN = {
     "Arquitectura de datos": "Data architecture",
-    "Gobierno de datos": "Data governance",
+    "Gobernanza de datos": "Data governance",
     "Analítica e IA": "Analytics and AI",
     "Finanzas": "Finance",
     "Ventas": "Sales",
     "Desarrollo de producto": "Product development",
-    "Datos y tecnología": "Data and technology"
+    "Base central de datos": "Data warehouse",
+    "Informes automáticos": "Automated reports"
   };
 
   function esc(t){
@@ -146,7 +148,8 @@
     var tags = caso.areas.map(function(e){
       return bilingue("span", "case-tag", esc(e), esc(EN[e] || e));
     }).join("");
-    var servicios = caso.servicios.map(function(a){
+    // Un servicio con el mismo nombre de un área ya sale como etiqueta.
+    var servicios = caso.servicios.filter(function(a){ return caso.areas.indexOf(a) < 0; }).map(function(a){
       return bilingue("span", "case-area", esc(a), esc(EN[a] || a));
     }).join("");
     var enlaces = "";
@@ -163,9 +166,28 @@
         '<div class="case-tags">' + tags + "</div>" +
       "</div>" +
       (servicios ? '<div class="case-areas">' + servicios + "</div>" : "") +
-      '<div class="case-body lang-es">' + markdown(caso.es, "es") + "</div>" +
-      '<div class="case-body lang-en">' + (caso.en ? markdown(caso.en, "en") : markdown(caso.es, "es")) + "</div>" +
-      (enlaces ? '<div class="case-links">' + enlaces + "</div>" : "");
+      bilingue("p", "case-resumen", enLinea(m.resumen_es || ""), enLinea(m.resumen_en || m.resumen_es || "")) +
+      '<div class="case-links"><button type="button" class="btn btn-linea case-abrir" aria-expanded="false"></button>' + enlaces + "</div>" +
+      '<div class="case-detalle" hidden>' +
+        '<div class="case-body lang-es">' + markdown(caso.es, "es") + "</div>" +
+        '<div class="case-body lang-en">' + (caso.en ? markdown(caso.en, "en") : markdown(caso.es, "es")) + "</div>" +
+        '<div class="case-links"><button type="button" class="btn btn-linea case-cerrar">' + bilingue("span", "", "Cerrar el caso", "Close case") + "</button></div>" +
+      "</div>";
+
+    var abrir = el.querySelector(".case-abrir"), detalle = el.querySelector(".case-detalle");
+    function mostrar(abierto){
+      detalle.hidden = !abierto;
+      abrir.setAttribute("aria-expanded", abierto ? "true" : "false");
+      abrir.innerHTML = abierto ? bilingue("span", "", "Cerrar el caso", "Close case") : bilingue("span", "", "Ver el caso", "See the case");
+    }
+    abrir.addEventListener("click", function(){ mostrar(detalle.hidden); });
+    // Desde el final del caso, cerrar devuelve a la persona al inicio de la tarjeta.
+    el.querySelector(".case-cerrar").addEventListener("click", function(){
+      mostrar(false);
+      abrir.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "start" });
+    });
+    mostrar(false);
     return el;
   }
 
@@ -181,7 +203,7 @@
     var pregunta = document.createElement("p");
     pregunta.className = "area-pregunta";
     pregunta.id = "area-pregunta";
-    pregunta.innerHTML = bilingue("span", "", "¿Qué área te interesa?", "Which area interests you?");
+    pregunta.innerHTML = bilingue("span", "", "¿Qué área o tema te interesa?", "Which area or topic interests you?");
     var lista = document.createElement("div");
     lista.className = "casos-lista";
 

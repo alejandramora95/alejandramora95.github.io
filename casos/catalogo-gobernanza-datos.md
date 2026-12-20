@@ -1,8 +1,10 @@
 ---
 titulo_es: "Gobierno de datos: saber qué tienes, de quién es y cuánto cuesta"
 titulo_en: "Data governance: know what you have, who owns it, and what it costs"
-servicio: Gobierno de datos
-area: Datos y tecnología
+resumen_es: "La empresa sabe qué tablas tiene, de quién son y qué área genera cada costo."
+resumen_en: "The company knows which tables it has, who owns them, and which team generates each cost."
+servicio: Gobernanza de datos
+area: Gobernanza de datos
 fecha: 2026-11
 demo: demos/gobierno-datos/
 tecnico:

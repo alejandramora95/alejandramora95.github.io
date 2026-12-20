@@ -1,6 +1,8 @@
 ---
 titulo_es: "Analítica conversacional: el comité de producto le pregunta al dato"
 titulo_en: "Conversational analytics: the product committee asks the data"
+resumen_es: "El comité de producto pregunta en lenguaje natural y ve a tiempo qué clientes están dejando de usar el producto."
+resumen_en: "The product committee asks in plain language and sees in time which customers are dropping the product."
 servicio: Analítica e IA
 area: Desarrollo de producto
 fecha: 2026-11

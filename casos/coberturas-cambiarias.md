@@ -1,8 +1,10 @@
 ---
 titulo_es: "Coberturas cambiarias: proteger el margen cuando cambia el dólar"
 titulo_en: "Currency hedging: protecting margin when the dollar moves"
+resumen_es: "Finanzas recibe cada mes el informe listo y sabe cuánto falta por cubrir frente a los cambios del dólar."
+resumen_en: "Every month finance receives the finished report and knows how much is left to hedge against dollar swings."
 servicio: Arquitectura de datos
-area: Finanzas
+area: Finanzas, Informes automáticos
 fecha: 2026-08
 demo:
 tecnico:

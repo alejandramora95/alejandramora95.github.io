@@ -1,8 +1,10 @@
 ---
 titulo_es: "Calidad de datos: saber si el informe de hoy trae datos de hoy"
 titulo_en: "Data quality: knowing whether today's report has today's data"
-servicio: Gobierno de datos
-area: Datos y tecnología
+resumen_es: "Cada área sabe si sus informes traen datos al día y qué tabla corregir primero."
+resumen_en: "Every team knows whether its reports have current data and which table to fix first."
+servicio: Gobernanza de datos
+area: Gobernanza de datos
 fecha: 2026-09
 demo:
 tecnico:

@@ -1,6 +1,8 @@
 ---
 titulo_es: "Agente de rentabilidad: el margen de cada cliente, en la misma reunión"
 titulo_en: "Profitability agent: every customer's margin, in the same meeting"
+resumen_es: "Dirección pregunta por el margen de un cliente, un ejecutivo o un área, y decide en la misma reunión con cifras verificables."
+resumen_en: "Leadership asks about the margin of a customer, an executive, or a team, and decides in the same meeting with verifiable figures."
 servicio: Analítica e IA
 area: Finanzas, Ventas
 fecha: 2026-09

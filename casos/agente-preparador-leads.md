@@ -1,6 +1,8 @@
 ---
 titulo_es: Agente preparador de leads
 titulo_en: Lead qualification agent
+resumen_es: "El agente revisa cada empresa y entrega el lead listo. Una persona toma la decisión final."
+resumen_en: "The agent checks each company and delivers the lead ready. A person makes the final decision."
 servicio: Analítica e IA
 area: Ventas
 fecha: 2026-10

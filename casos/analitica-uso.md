@@ -1,6 +1,8 @@
 ---
 titulo_es: "Analítica de uso: saber qué clientes usan lo que compraron"
 titulo_en: "Usage analytics: knowing which customers use what they bought"
+resumen_es: "Cada área sabe qué clientes usan lo que compraron y actúa antes de perder a los que no."
+resumen_en: "Every team knows which customers use what they bought and acts before losing those who do not."
 servicio: Arquitectura de datos, Analítica e IA
 area: Ventas, Desarrollo de producto
 fecha: 2026-09

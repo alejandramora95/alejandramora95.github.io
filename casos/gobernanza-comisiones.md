@@ -1,7 +1,9 @@
 ---
 titulo_es: "Comisiones por rentabilidad: una sola regla para todo el equipo"
 titulo_en: "Profitability-based commissions: one rule for the whole team"
-servicio: Gobierno de datos
+resumen_es: "Las comisiones pasaron de un cálculo a mano a una sola regla para todo el equipo, con cada caso dudoso marcado."
+resumen_en: "Commissions went from a manual calculation to one rule for the whole team, with every doubtful case flagged."
+servicio: Gobernanza de datos
 area: Finanzas, Ventas
 fecha: 2026-09
 demo:

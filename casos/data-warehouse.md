@@ -1,8 +1,10 @@
 ---
 titulo_es: "Reportes automáticos: todo el negocio en un solo lugar"
 titulo_en: "Automated reports: the whole business in one place"
+resumen_es: "Los datos del CRM, el ERP y la facturación llegan a un solo lugar, y los informes se actualizan solos cada día."
+resumen_en: "Data from the CRM, the ERP, and billing lands in one place, and reports update themselves every day."
 servicio: Arquitectura de datos
-area: Datos y tecnología
+area: Base central de datos, Informes automáticos
 fecha: 2026-11
 demo:
 tecnico:

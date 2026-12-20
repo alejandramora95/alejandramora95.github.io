@@ -199,7 +199,7 @@ footer a{ color: var(--navy-soft); }
 .area-tabs{ display:flex; flex-wrap:wrap; gap: 8px; margin-bottom: 22px; }
 .area-tabs button{
   background: var(--bg-card); border: 1px solid var(--line); color: var(--navy-soft);
-  border-radius: 999px; padding: 10px 18px; font: inherit; font-size: .92rem; cursor: pointer;
+  border-radius: 999px; padding: 7px 16px; font: inherit; font-size: .92rem; cursor: pointer;
 }
 .area-tabs button.activa{ background: var(--navy); border-color: var(--navy); color: #fff; }
 .case-tags{ display:flex; flex-wrap:wrap; gap: 6px; }
@@ -209,7 +209,9 @@ footer a{ color: var(--navy-soft); }
   border-radius: 999px; padding: 2px 10px;
 }
 .case-body p, .case-body li{ color: var(--ink); font-size: .96rem; }
-.case-links{ display:flex; flex-wrap:wrap; gap: 16px; margin: 4px 0 20px; font-size: .92rem; }
+.case-links .btn{ background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+.case-resumen{ margin: 0 0 16px; color: var(--ink); }
+.case-links{ display:flex; flex-wrap:wrap; align-items: center; gap: 16px; margin: 4px 0 20px; font-size: .92rem; }
 
 /* Portada, soluciones y contacto */
 header.top .lema{ font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; color: #fff; margin: 0 0 10px; }
