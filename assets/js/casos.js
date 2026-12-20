@@ -19,6 +19,7 @@
     "Analítica e IA": "Analytics and AI",
     "Finanzas": "Finance",
     "Ventas": "Sales",
+    "Marketing": "Marketing",
     "Desarrollo de producto": "Product development",
     "Base central de datos": "Data warehouse",
     "Informes automáticos": "Automated reports"
@@ -219,7 +220,7 @@
       });
     }
 
-    [["todas", "Todas", "All"]].concat(presentes.map(function(a){ return [a, a, EN[a]]; })).forEach(function(p){
+    [["todas", "Todas", "All"]].concat(presentes.map(function(a){ return [a, a, EN[a] || a]; })).forEach(function(p){
       var b = document.createElement("button");
       b.type = "button";
       b.setAttribute("data-area", p[0]);
