@@ -2,7 +2,7 @@
 titulo_es: "Analítica de uso: saber qué clientes usan lo que compraron"
 titulo_en: "Usage analytics: knowing which customers use what they bought"
 servicio: Arquitectura de datos, Analítica e IA
-area: Operaciones, Comercial
+area: Ventas, Desarrollo de producto
 fecha: 2026-09
 demo:
 tecnico:
@@ -19,7 +19,7 @@ tecnico:
 **Resultado:** cada área le pregunta al agente qué clientes usan el producto y decide qué hacer con los que no, sin pedir un informe.
 
 ```resultados
-Uso real a la vista | El CRM daba por desplegados a clientes sin uso: solo cerca de uno de cada tres lo usaba | Venta y uso se cruzan con un solo dato y el agente responde en lenguaje natural | Dirección sabe qué sector y qué add-on se usan más, y dónde vender
+Uso real a la vista | El CRM daba por desplegados a clientes sin uso | Venta y uso se cruzan con un solo dato y el agente responde en lenguaje natural | Dirección sabe qué sector y qué add-on se usan más, y dónde vender
 Renovaciones con argumentos | Clientes con meses sin actividad seguían marcados como activos | Cada cliente sin uso queda visible, con su responsable | Comercial llega a la renovación con datos de uso y actúa antes de perder al cliente
 Crecer sin multiplicar el mantenimiento | Cada cliente nuevo sumaba tablas y cargas propias | Propuesta de una sola carga automática, con los datos separados por cliente | El costo de mantener la analítica deja de crecer con cada venta
 ```
@@ -35,7 +35,7 @@ Crecer sin multiplicar el mantenimiento | Cada cliente nuevo sumaba tablas y car
 **Result:** every team asks the agent which customers use the product and decides what to do about those who do not, without requesting a report.
 
 ```resultados
-Real usage in sight | The CRM marked customers with no usage as deployed: only about one in three used it | Sales and usage are linked by a single field and the agent answers in plain language | Leadership knows which sector and add-on are used most, and where to sell
+Real usage in sight | The CRM marked customers with no usage as deployed | Sales and usage are linked by a single field and the agent answers in plain language | Leadership knows which sector and add-on are used most, and where to sell
 Renewals with evidence | Customers with months of inactivity were still marked as active | Every customer without usage is visible, with its owner | Sales arrives at renewal with usage data and acts before losing the customer
 Growing without multiplying maintenance | Every new customer added its own tables and loads | Proposal for a single automated load, with data kept separate per customer | The cost of maintaining analytics stops growing with every sale
 ```

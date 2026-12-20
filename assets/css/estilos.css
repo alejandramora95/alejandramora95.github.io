@@ -195,10 +195,11 @@ footer a{ color: var(--navy-soft); }
 }
 
 /* Casos cargados desde casos/ por assets/js/casos.js */
+.area-pregunta{ margin: 0 0 10px; font-weight: 600; color: var(--navy); }
 .area-tabs{ display:flex; flex-wrap:wrap; gap: 8px; margin-bottom: 22px; }
 .area-tabs button{
   background: var(--bg-card); border: 1px solid var(--line); color: var(--navy-soft);
-  border-radius: 999px; padding: 6px 16px; font-size: .85rem; cursor: pointer;
+  border-radius: 999px; padding: 10px 18px; font: inherit; font-size: .92rem; cursor: pointer;
 }
 .area-tabs button.activa{ background: var(--navy); border-color: var(--navy); color: #fff; }
 .case-tags{ display:flex; flex-wrap:wrap; gap: 6px; }

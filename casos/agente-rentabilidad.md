@@ -2,7 +2,7 @@
 titulo_es: "Agente de rentabilidad: el margen de cada cliente, en la misma reunión"
 titulo_en: "Profitability agent: every customer's margin, in the same meeting"
 servicio: Analítica e IA
-area: Finanzas, Comercial
+area: Finanzas, Ventas
 fecha: 2026-09
 demo:
 tecnico:

@@ -2,7 +2,7 @@
 titulo_es: "Reportes automáticos: todo el negocio en un solo lugar"
 titulo_en: "Automated reports: the whole business in one place"
 servicio: Arquitectura de datos
-area: 
+area: Datos y tecnología
 fecha: 2026-11
 demo:
 tecnico:

@@ -2,7 +2,7 @@
 titulo_es: "Gobierno de datos: saber qué tienes, de quién es y cuánto cuesta"
 titulo_en: "Data governance: know what you have, who owns it, and what it costs"
 servicio: Gobierno de datos
-area:
+area: Datos y tecnología
 fecha: 2026-11
 demo: demos/gobierno-datos/
 tecnico:
@@ -19,7 +19,7 @@ tecnico:
 **Resultado:**
 
 ```resultados
-Saber qué tienes | Nadie sabía cuántas tablas había ni dónde | Inventario de más de 30 proyectos y 1.300 tablas y vistas | Las decisiones de datos se toman sobre un mapa completo
+Saber qué tienes | Nadie sabía cuántas tablas había ni dónde | Inventario completo: decenas de proyectos y cientos de tablas | Las decisiones de datos se toman sobre un mapa completo
 Costos con dueño | Ninguna tabla tenía dueño ni centro de costo | Más del 90 % de las tablas etiquetadas | Cada costo de la nube se asigna a un área
 Orden que se mantiene | Datos crudos, oficiales y de informes mezclados | Cerca del 90 % cumple la política, con monitoreo continuo | Ingeniería trabaja con un estándar y control de costos
 ```
@@ -37,7 +37,7 @@ Hoy la política es el lineamiento del equipo de ingeniería para trabajar en Bi
 **Result:**
 
 ```resultados
-Know what you have | No one knew how many tables existed or where | An inventory of 30+ projects and 1,300 tables and views | Data decisions are made on a complete map
+Know what you have | No one knew how many tables existed or where | A complete inventory: dozens of projects and hundreds of tables | Data decisions are made on a complete map
 Costs with an owner | No table had an owner or cost center | More than 90% of tables labeled | Every cloud cost is assigned to a team
 Order that lasts | Raw, official, and report data mixed together | Close to 90% follow the policy, with continuous monitoring | Engineering works with a standard and cost control
 ```

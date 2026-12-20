@@ -2,7 +2,7 @@
 titulo_es: "Calidad de datos: saber si el informe de hoy trae datos de hoy"
 titulo_en: "Data quality: knowing whether today's report has today's data"
 servicio: Gobierno de datos
-area: 
+area: Datos y tecnología
 fecha: 2026-09
 demo:
 tecnico:
@@ -19,8 +19,8 @@ tecnico:
 **Resultado:** cada área sabe si sus informes traen datos al día y qué tabla corregir primero.
 
 ```resultados
-Informes que no engañan | Una tabla corrió en verde casi tres semanas con su origen congelado | La auditoría compara la fecha del dato con la fecha de escritura | La dirección sabe si decide con datos de hoy o de hace dos meses
-Un solo dueño por cuenta | El responsable de una cuenta cambiaba según la tabla, en cerca de una de cada cuatro suscripciones activas | Cada diferencia queda marcada con su tabla de origen | Asignaciones y comisiones sin discusión sobre quién atiende a quién
+Informes que no engañan | Una tabla corría en verde con su origen congelado | La auditoría compara la fecha del dato con la fecha de escritura | La dirección sabe si decide con datos de hoy o con datos viejos
+Un solo dueño por cuenta | El responsable de una cuenta cambiaba según la tabla en una parte de las suscripciones | Cada diferencia queda marcada con su tabla de origen | Asignaciones y comisiones sin discusión sobre quién atiende a quién
 Alertas que se atienden | Un umbral igual para todas las tablas llenaba el informe de falsas alarmas | Cada tabla se mide contra su propia cadencia | El equipo corrige solo lo que importa, por orden de severidad
 ```
 
@@ -35,7 +35,7 @@ Alertas que se atienden | Un umbral igual para todas las tablas llenaba el infor
 **Result:** every team knows whether its reports have current data and which table to fix first.
 
 ```resultados
-Reports that do not mislead | A table ran green for almost three weeks while its source was frozen | The audit compares the data date with the write date | Leadership knows whether it decides on today's data or data two months old
-One owner per account | An account's owner changed by table in about one in four active subscriptions | Every difference is flagged with its source table | Assignments and commissions without arguing over who serves whom
+Reports that do not mislead | A table ran green while its source was frozen | The audit compares the data date with the write date | Leadership knows whether it decides on today's data or on old data
+One owner per account | An account's owner changed by table in some subscriptions | Every difference is flagged with its source table | Assignments and commissions without arguing over who serves whom
 Alerts people act on | One threshold for every table filled the report with false alarms | Each table is measured against its own cadence | The team fixes only what matters, in order of severity
 ```

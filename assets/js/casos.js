@@ -2,7 +2,7 @@
   Carga automática de casos.
   Lee casos/casos.json (lista de archivos .md dentro de casos/), descarga cada caso,
   lee su encabezado (front matter) y sus secciones ## ES y ## EN, y arma las tarjetas
-  con pestañas por servicio y etiqueta de área del negocio dentro de #casos-dinamicos.
+  con botones por área del negocio y etiqueta de servicio dentro de #casos-dinamicos.
   Si la lista está vacía o no carga, el contenedor queda oculto y la página no cambia.
   Necesita servidor (GitHub Pages o python -m http.server): con doble clic fetch no funciona.
 */
@@ -10,17 +10,16 @@
   var contenedor = document.getElementById("casos-dinamicos");
   if(!contenedor || !window.fetch) return;
 
-  // Las pestañas van por servicio; el área del negocio sale como etiqueta en la tarjeta.
-  var SERVICIOS = ["Arquitectura de datos", "Gobierno de datos", "Analítica e IA"];
+  // Los botones van por área del negocio; el servicio sale como etiqueta en la tarjeta.
+  var AREAS = ["Finanzas", "Ventas", "Desarrollo de producto", "Datos y tecnología"];
   var EN = {
     "Arquitectura de datos": "Data architecture",
     "Gobierno de datos": "Data governance",
     "Analítica e IA": "Analytics and AI",
     "Finanzas": "Finance",
-    "Operaciones": "Operations",
-    "Comercial": "Commercial",
-    "Producto": "Product",
-    "Generación de demanda": "Demand generation"
+    "Ventas": "Sales",
+    "Desarrollo de producto": "Product development",
+    "Datos y tecnología": "Data and technology"
   };
 
   function esc(t){
@@ -144,10 +143,10 @@
   function tarjeta(caso){
     var m = caso.meta;
     var tituloEs = esc(m.titulo_es || ""), tituloEn = esc(m.titulo_en || m.titulo_es || "");
-    var tags = caso.especialidades.map(function(e){
+    var tags = caso.areas.map(function(e){
       return bilingue("span", "case-tag", esc(e), esc(EN[e] || e));
     }).join("");
-    var areas = caso.areas.map(function(a){
+    var servicios = caso.servicios.map(function(a){
       return bilingue("span", "case-area", esc(a), esc(EN[a] || a));
     }).join("");
     var enlaces = "";
@@ -163,7 +162,7 @@
         '<h3 class="lang-es">' + tituloEs + '</h3><h3 class="lang-en">' + tituloEn + "</h3>" +
         '<div class="case-tags">' + tags + "</div>" +
       "</div>" +
-      (areas ? '<div class="case-areas">' + areas + "</div>" : "") +
+      (servicios ? '<div class="case-areas">' + servicios + "</div>" : "") +
       '<div class="case-body lang-es">' + markdown(caso.es, "es") + "</div>" +
       '<div class="case-body lang-en">' + (caso.en ? markdown(caso.en, "en") : markdown(caso.es, "es")) + "</div>" +
       (enlaces ? '<div class="case-links">' + enlaces + "</div>" : "");
@@ -172,12 +171,17 @@
 
   function pintar(casos){
     if(!casos.length) return;
-    var presentes = SERVICIOS.filter(function(a){
+    var presentes = AREAS.filter(function(a){
       return casos.some(function(c){ return c.areas.indexOf(a) >= 0; });
     });
     var pestanas = document.createElement("div");
     pestanas.className = "area-tabs";
-    pestanas.setAttribute("role", "tablist");
+    pestanas.setAttribute("role", "group");
+    pestanas.setAttribute("aria-labelledby", "area-pregunta");
+    var pregunta = document.createElement("p");
+    pregunta.className = "area-pregunta";
+    pregunta.id = "area-pregunta";
+    pregunta.innerHTML = bilingue("span", "", "¿Qué área te interesa?", "Which area interests you?");
     var lista = document.createElement("div");
     lista.className = "casos-lista";
 
@@ -185,7 +189,7 @@
       pestanas.querySelectorAll("button").forEach(function(b){
         var activa = b.getAttribute("data-area") === area;
         b.classList.toggle("activa", activa);
-        b.setAttribute("aria-selected", activa ? "true" : "false");
+        b.setAttribute("aria-pressed", activa ? "true" : "false");
       });
       lista.querySelectorAll(".case-dinamico").forEach(function(t){
         var areas = t.getAttribute("data-areas").split("|");
@@ -196,7 +200,6 @@
     [["todas", "Todas", "All"]].concat(presentes.map(function(a){ return [a, a, EN[a]]; })).forEach(function(p){
       var b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("role", "tab");
       b.setAttribute("data-area", p[0]);
       b.innerHTML = bilingue("span", "", esc(p[1]), esc(p[2]));
       b.addEventListener("click", function(){ filtrar(p[0]); });
@@ -204,6 +207,7 @@
     });
 
     casos.forEach(function(c){ lista.appendChild(tarjeta(c)); });
+    contenedor.appendChild(pregunta);
     contenedor.appendChild(pestanas);
     contenedor.appendChild(lista);
     filtrar("todas");
@@ -221,8 +225,8 @@
           .then(function(t){
             if(!t) return null;
             var c = leerCaso(t);
-            c.areas = lista(c.meta.servicio);
-            c.especialidades = lista(c.meta.area);
+            c.areas = lista(c.meta.area);
+            c.servicios = lista(c.meta.servicio);
             return c;
           })
           .catch(function(){ return null; });

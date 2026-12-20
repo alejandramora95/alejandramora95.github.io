@@ -2,7 +2,7 @@
 titulo_es: Agente preparador de leads
 titulo_en: Lead qualification agent
 servicio: Analítica e IA
-area: Generación de demanda
+area: Ventas
 fecha: 2026-10
 demo: demos/agente-preparador-leads/
 tecnico:
@@ -24,7 +24,7 @@ tecnico:
 
 ```resultados
 Tiempo del equipo | El equipo buscaba y validaba cada empresa a mano, en internet y en las bases internas | El agente hace las seis revisiones y entrega el lead listo para el chequeo | Cerca de 15 % menos tiempo por empresa, sin contar la revisión humana
-Sin trabajo repetido | Una empresa ya trabajada o que ya era cuenta podía volver a la lista | El agente la detecta en la base histórica y en el CRM, y la descarta con el motivo | El equipo no gasta llamadas en empresas ya gestionadas: aparecieron cientos de leads que ya eran cuentas
+Sin trabajo repetido | Una empresa ya trabajada o que ya era cuenta podía volver a la lista | El agente la detecta en la base histórica y en el CRM, y la descarta con el motivo | El equipo no gasta llamadas en empresas ya gestionadas: aparecieron leads que ya eran cuentas
 Decisión en manos de una persona | Cada persona reunía los datos de varias fuentes antes de decidir | La información llega reunida en el chat, y lo dudoso queda pendiente | La persona valida y asigna en un solo lugar, sin riesgo de que la IA decida sola
 ```
 
@@ -44,6 +44,6 @@ Decisión en manos de una persona | Cada persona reunía los datos de varias fue
 
 ```resultados
 Team time | The team searched for and checked every company by hand, on the web and in internal databases | The agent runs the six checks and delivers the lead ready for review | About 15% less time per company, not counting the human review
-No repeated work | A company already worked, or already an account, could come back to the list | The agent finds it in the history base and the CRM, and discards it with the reason | The team does not spend calls on companies already handled: hundreds of leads turned out to be existing accounts
+No repeated work | A company already worked, or already an account, could come back to the list | The agent finds it in the history base and the CRM, and discards it with the reason | The team does not spend calls on companies already handled: some leads turned out to be existing accounts
 A person makes the call | Each person gathered data from several sources before deciding | The information arrives gathered in the chat, and doubtful cases stay pending | The person validates and assigns in one place, with no risk of the AI deciding alone
 ```
